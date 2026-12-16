@@ -1,3 +1,14 @@
 <Solution>
+  <Folder Name="/Application/">
+    <Project Path="SkillAI.Services/SkillAI.Services.csproj" />
+    <Project Path="SkillAI.ServicesAbstraction/SkillAI.ServicesAbstraction.csproj" />
+  </Folder>
+  <Folder Name="/Infrastructure/">
+    <Project Path="SkillAI.Persistence/SkillAI.Persistence.csproj" />
+    <Project Path="SkillAI.Presentation/SkillAI.Presentation.csproj" />
+  </Folder>
   <Project Path="SkillAI.Api/SkillAI.Api.csproj" />
+  <Project Path="SkillAI.Core/SkillAI.Core.csproj" />
+  <Project Path="SkillAI.Shared/SkillAI.Shared.csproj" />
+  <Project Path="SkillAI.Test/SkillAI.Test.csproj" />
 </Solution>
