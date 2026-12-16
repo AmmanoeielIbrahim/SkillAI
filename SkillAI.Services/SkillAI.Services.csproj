@@ -6,4 +6,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\SkillAI.Core\SkillAI.Core.csproj" />
+    <ProjectReference Include="..\SkillAI.ServicesAbstraction\SkillAI.ServicesAbstraction.csproj" />
+  </ItemGroup>
+
 </Project>

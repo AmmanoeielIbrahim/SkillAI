@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\SkillAI.Shared\SkillAI.Shared.csproj" />
+  </ItemGroup>
+
 </Project>
