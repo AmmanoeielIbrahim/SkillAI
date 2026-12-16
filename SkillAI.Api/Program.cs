@@ -7,7 +7,7 @@ namespace SkillAI.Api
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
-
+            // Test For Pero
             #region services
 
             builder.Services.AddControllers();
