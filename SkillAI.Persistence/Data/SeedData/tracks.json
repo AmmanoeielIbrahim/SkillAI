@@ -1,0 +1,17 @@
+[
+  {
+    "Id": "10000000-0000-0000-0000-000000000001",
+    "Title": "Backend Engineering (.NET & Cloud)",
+    "Description": "Master server-side architecture, relational databases, RESTful APIs, and cloud-native deployment using .NET."
+  },
+  {
+    "Id": "10000000-0000-0000-0000-000000000002",
+    "Title": "Frontend & Modern Web Development",
+    "Description": "Build responsive, accessible, and high-performance web applications with TypeScript, React, and Next.js."
+  },
+  {
+    "Id": "10000000-0000-0000-0000-000000000003",
+    "Title": "AI & Machine Learning Engineering",
+    "Description": "Design intelligent systems with Python, classical machine learning, large language models, and RAG pipelines."
+  }
+]

@@ -1,0 +1,46 @@
+[
+  {
+    "Id": "a0000000-0000-0000-0000-000000000001",
+    "Title": "CLI Expense Tracker with SQL Server",
+    "Description": "Build a console-based expense tracker using C#, ADO.NET/Dapper, and normalized SQL Server tables.",
+    "Requirements": "CRUD operations, category filtering, monthly summary report, and parameterized SQL queries.",
+    "SubmittedRepoUrl": "https://github.com/ahmed-dev/expense-tracker-dotnet",
+    "SubmittedAt": "2026-12-12T14:00:00Z",
+    "CodeQuality": 91.50,
+    "AiComments": "Clean separation of repository queries and solid input validation. Consider adding unit tests for report aggregation.",
+    "TaskId": "90000000-0000-0000-0000-000000000001"
+  },
+  {
+    "Id": "a0000000-0000-0000-0000-000000000002",
+    "Title": "Task Management REST API",
+    "Description": "Design and implement a RESTful API with ASP.NET Core, EF Core, and JWT authentication.",
+    "Requirements": "JWT auth, role-based access, pagination, global exception handling, and OpenAPI documentation.",
+    "SubmittedRepoUrl": null,
+    "SubmittedAt": null,
+    "CodeQuality": null,
+    "AiComments": null,
+    "TaskId": "90000000-0000-0000-0000-000000000002"
+  },
+  {
+    "Id": "a0000000-0000-0000-0000-000000000003",
+    "Title": "Interactive Learning Dashboard UI",
+    "Description": "Build a responsive dashboard in React and TypeScript with dark mode and skill progress charts.",
+    "Requirements": "Strict TypeScript types, reusable hooks, accessible components, and responsive grid layout.",
+    "SubmittedRepoUrl": null,
+    "SubmittedAt": null,
+    "CodeQuality": null,
+    "AiComments": null,
+    "TaskId": "90000000-0000-0000-0000-000000000003"
+  },
+  {
+    "Id": "a0000000-0000-0000-0000-000000000004",
+    "Title": "Technical Docs Q&A RAG Service",
+    "Description": "Create a retrieval-augmented generation API that indexes markdown docs and answers questions with citations.",
+    "Requirements": "Chunking pipeline, vector similarity search, grounded prompt template, and evaluation script.",
+    "SubmittedRepoUrl": null,
+    "SubmittedAt": null,
+    "CodeQuality": null,
+    "AiComments": null,
+    "TaskId": "90000000-0000-0000-0000-000000000004"
+  }
+]

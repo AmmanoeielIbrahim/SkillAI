@@ -1,0 +1,86 @@
+[
+  {
+    "Id": "30000000-0000-0000-0000-000000000001",
+    "Name": "C# & .NET Fundamentals",
+    "Description": "Object-oriented programming, LINQ, async/await, and core .NET runtime concepts.",
+    "GainPoints": 100,
+    "Difficulty": "Beginner"
+  },
+  {
+    "Id": "30000000-0000-0000-0000-000000000002",
+    "Name": "SQL & Relational Databases",
+    "Description": "Schema design, normalization, indexing, joins, and query optimization in SQL Server.",
+    "GainPoints": 120,
+    "Difficulty": "Beginner"
+  },
+  {
+    "Id": "30000000-0000-0000-0000-000000000003",
+    "Name": "ASP.NET Core Web APIs",
+    "Description": "RESTful API design, middleware, dependency injection, JWT auth, and validation.",
+    "GainPoints": 180,
+    "Difficulty": "Intermediate"
+  },
+  {
+    "Id": "30000000-0000-0000-0000-000000000004",
+    "Name": "Entity Framework Core",
+    "Description": "Code-first migrations, fluent configurations, change tracking, and query performance.",
+    "GainPoints": 160,
+    "Difficulty": "Intermediate"
+  },
+  {
+    "Id": "30000000-0000-0000-0000-000000000005",
+    "Name": "Clean Architecture & CQRS",
+    "Description": "Modular layering, domain-driven boundaries, MediatR patterns, and unit testing.",
+    "GainPoints": 240,
+    "Difficulty": "Advanced"
+  },
+  {
+    "Id": "30000000-0000-0000-0000-000000000006",
+    "Name": "Docker & Containerization",
+    "Description": "Building multi-stage Dockerfiles, Docker Compose, and container networking.",
+    "GainPoints": 150,
+    "Difficulty": "Intermediate"
+  },
+  {
+    "Id": "30000000-0000-0000-0000-000000000007",
+    "Name": "HTML, CSS & Modern JavaScript",
+    "Description": "Semantic markup, Flexbox/Grid layouts, ES6+ syntax, DOM, and Fetch API.",
+    "GainPoints": 100,
+    "Difficulty": "Beginner"
+  },
+  {
+    "Id": "30000000-0000-0000-0000-000000000008",
+    "Name": "TypeScript & React",
+    "Description": "Strongly typed components, hooks, state management, and client-side routing.",
+    "GainPoints": 180,
+    "Difficulty": "Intermediate"
+  },
+  {
+    "Id": "30000000-0000-0000-0000-000000000009",
+    "Name": "Next.js & Server Components",
+    "Description": "App Router, server-side rendering, caching strategies, and full-stack API routes.",
+    "GainPoints": 220,
+    "Difficulty": "Advanced"
+  },
+  {
+    "Id": "30000000-0000-0000-0000-000000000010",
+    "Name": "Python for Data & AI",
+    "Description": "Python fundamentals, NumPy, Pandas, and data manipulation workflows.",
+    "GainPoints": 110,
+    "Difficulty": "Beginner"
+  },
+  {
+    "Id": "30000000-0000-0000-0000-000000000011",
+    "Name": "Machine Learning Foundations",
+    "Description": "Supervised and unsupervised learning, feature engineering, and model evaluation.",
+    "GainPoints": 200,
+    "Difficulty": "Intermediate"
+  },
+  {
+    "Id": "30000000-0000-0000-0000-000000000012",
+    "Name": "LLM Engineering & RAG Systems",
+    "Description": "Prompt engineering, vector embeddings, retrieval-augmented generation, and AI agents.",
+    "GainPoints": 300,
+    "Difficulty": "Expert"
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "UserId": "50000000-0000-0000-0000-000000000001",
+    "CareerId": "20000000-0000-0000-0000-000000000001",
+    "StreakCount": 9,
+    "LastLogin": "2026-12-17",
+    "DailyMinutes": 45,
+    "XP": 1450,
+    "ProgressPercentage": 62.50,
+    "Level": "Intermediate"
+  },
+  {
+    "UserId": "50000000-0000-0000-0000-000000000002",
+    "CareerId": "20000000-0000-0000-0000-000000000003",
+    "StreakCount": 3,
+    "LastLogin": "2026-12-16",
+    "DailyMinutes": 30,
+    "XP": 420,
+    "ProgressPercentage": 28.00,
+    "Level": "Beginner"
+  },
+  {
+    "UserId": "50000000-0000-0000-0000-000000000003",
+    "CareerId": "20000000-0000-0000-0000-000000000005",
+    "StreakCount": 14,
+    "LastLogin": "2026-12-17",
+    "DailyMinutes": 60,
+    "XP": 2850,
+    "ProgressPercentage": 80.00,
+    "Level": "Advanced"
+  }
+]
