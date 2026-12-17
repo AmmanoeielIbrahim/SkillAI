@@ -4,7 +4,7 @@ using SkillAI.Shared.Setting;
 
 namespace SkillAI.Persistence.Data
 {
-    internal class DataSeeding(ApplicationDbContext _dbContext, UserManager<User> _userManager,
+    public class DataSeeding(ApplicationDbContext _dbContext, UserManager<User> _userManager,
         RoleManager<IdentityRole<Guid>> _roleManager, IOptions<Admin> _optionsAdmin)
     {
         private readonly List<string> roles = ["User", "Admin"];
