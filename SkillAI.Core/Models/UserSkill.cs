@@ -9,7 +9,7 @@ namespace SkillAI.Core.Models
         #region Relations
 
         public Guid UserId { get; set; }
-        public User User { get; set; } = default!;
+        public Profile UserProfile { get; set; } = default!;
         public Guid SkillId { get; set; }
         public Skill Skill { get; set; } = default!;
 

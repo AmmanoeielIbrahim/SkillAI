@@ -10,5 +10,12 @@ namespace SkillAI.Core.Models
         public string? AvatarUrl { get; set; }
         public DateOnly BirthDate { get; set; }
         public DateTime CreatedAt { get; set; }
+
+        #region Relations
+
+        public Profile? UserProfile { get; set; }
+        public ICollection<Notification> Notifications { get; set; } = [];
+
+        #endregion Relations
     }
 }

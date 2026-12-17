@@ -10,8 +10,8 @@ namespace SkillAI.Core.Models
 
         public Guid CareerId { get; set; }
         public Career Career { get; set; } = default!;
-        public Guid AchievementId { get; set; }
-        public Achievement Achievement { get; set; } = default!;
+        public Guid SkillId { get; set; }
+        public Skill Skill { get; set; } = default!;
 
         #endregion Relations
     }

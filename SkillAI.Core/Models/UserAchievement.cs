@@ -7,7 +7,7 @@
         #region Relations
 
         public Guid UserId { get; set; }
-        public User User { get; set; } = default!;
+        public Profile UserProfile { get; set; } = default!;
         public Guid AchievementId { get; set; }
         public Achievement Achievement { get; set; } = default!;
 

@@ -1,4 +1,6 @@
+using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
+using SkillAI.Persistence.Data;
 
 namespace SkillAI.Api
 {
@@ -7,11 +9,13 @@ namespace SkillAI.Api
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
-          
+
             #region services
 
             builder.Services.AddControllers();
             builder.Services.AddOpenApi();
+            builder.Services.AddDbContext<ApplicationDbContext>(e =>
+                e.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
             #endregion services
 

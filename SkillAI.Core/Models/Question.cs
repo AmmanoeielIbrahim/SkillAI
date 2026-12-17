@@ -1,4 +1,6 @@
-﻿namespace SkillAI.Core.Models
+﻿using SkillAI.Shared.Enums;
+
+namespace SkillAI.Core.Models
 {
     public class Question
     {
@@ -9,7 +11,7 @@
         public string ChoiceB { get; set; } = string.Empty;
         public string ChoiceC { get; set; } = string.Empty;
         public string ChoiceD { get; set; } = string.Empty;
-        public int CorrectAnswer { get; set; }
+        public CorrectChoice CorrectAnswer { get; set; }
         public int Score { get; set; }
 
         #region Relations

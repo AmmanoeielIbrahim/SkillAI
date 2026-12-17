@@ -1,20 +1,18 @@
 ﻿namespace SkillAI.Core.Models
 {
-    public class Task
+    public class RoadmapTask
     {
         public Guid Id { get; set; }
         public string Title { get; set; } = string.Empty;
         public int TotalWeeks { get; set; }
         public DateTime StartedAt { get; set; }
-        public DateTime? FinshedAt { get; set; }
+        public DateTime? FinishedAt { get; set; }
 
         #region Relations
 
         public Guid UserId { get; set; }
-        public User User { get; set; } = default!;
-
-        public Guid ProjectId { get; set; }
-        public Project Project { get; set; } = default!;
+        public Profile UserProfile { get; set; } = default!;
+        public ICollection<Skill> Skills { get; set; } = [];
 
         #endregion Relations
     }

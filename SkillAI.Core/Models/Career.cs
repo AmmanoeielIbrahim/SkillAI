@@ -9,6 +9,7 @@
 
         public Guid TrackId { get; set; }
         public Track Track { get; set; } = default!;
+        public ICollection<CareerSkill> Skills { get; set; } = [];
 
         #endregion Relations
     }
