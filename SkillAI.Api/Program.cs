@@ -61,7 +61,7 @@ namespace SkillAI.Api
             using (var scope = app.Services.CreateScope())
             {
                 var objectOfDataSeeding = scope.ServiceProvider.GetRequiredService<DataSeeding>();
-                await objectOfDataSeeding.Seeding();
+                await objectOfDataSeeding.Seeding(app.Environment.IsDevelopment());
             }
 
             #endregion Create Scope

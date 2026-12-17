@@ -1,0 +1,102 @@
+[
+  {
+    "Id": "60000000-0000-0000-0000-000000000001",
+    "Title": "C# Fundamentals Official Documentation",
+    "Url": "https://learn.microsoft.com/en-us/dotnet/csharp/",
+    "Difficulty": "Beginner",
+    "Type": "Documentation",
+    "DurationMinutes": 120,
+    "Provider": "Microsoft Learn",
+    "SkillId": "30000000-0000-0000-0000-000000000001"
+  },
+  {
+    "Id": "60000000-0000-0000-0000-000000000002",
+    "Title": "SQL Indexing and Query Tuning Deep Dive",
+    "Url": "https://use-the-index-luke.com/",
+    "Difficulty": "Intermediate",
+    "Type": "Article",
+    "DurationMinutes": 90,
+    "Provider": "Use The Index, Luke",
+    "SkillId": "30000000-0000-0000-0000-000000000002"
+  },
+  {
+    "Id": "60000000-0000-0000-0000-000000000003",
+    "Title": "Building Web APIs with ASP.NET Core",
+    "Url": "https://learn.microsoft.com/en-us/aspnet/core/web-api/",
+    "Difficulty": "Intermediate",
+    "Type": "Tutorial",
+    "DurationMinutes": 180,
+    "Provider": "Microsoft Learn",
+    "SkillId": "30000000-0000-0000-0000-000000000003"
+  },
+  {
+    "Id": "60000000-0000-0000-0000-000000000004",
+    "Title": "Entity Framework Core Performance Best Practices",
+    "Url": "https://learn.microsoft.com/en-us/ef/core/performance/",
+    "Difficulty": "Intermediate",
+    "Type": "Documentation",
+    "DurationMinutes": 75,
+    "Provider": "Microsoft Learn",
+    "SkillId": "30000000-0000-0000-0000-000000000004"
+  },
+  {
+    "Id": "60000000-0000-0000-0000-000000000005",
+    "Title": "Clean Architecture in .NET",
+    "Url": "https://www.youtube.com/watch?v=dK4Yb6-LxAk",
+    "Difficulty": "Advanced",
+    "Type": "Video",
+    "DurationMinutes": 65,
+    "Provider": "Milan Jovanovic",
+    "SkillId": "30000000-0000-0000-0000-000000000005"
+  },
+  {
+    "Id": "60000000-0000-0000-0000-000000000006",
+    "Title": "Docker for Developers Crash Course",
+    "Url": "https://docs.docker.com/get-started/",
+    "Difficulty": "Beginner",
+    "Type": "Course",
+    "DurationMinutes": 150,
+    "Provider": "Docker Docs",
+    "SkillId": "30000000-0000-0000-0000-000000000006"
+  },
+  {
+    "Id": "60000000-0000-0000-0000-000000000007",
+    "Title": "React Official Learn Guide",
+    "Url": "https://react.dev/learn",
+    "Difficulty": "Intermediate",
+    "Type": "Documentation",
+    "DurationMinutes": 240,
+    "Provider": "React Team",
+    "SkillId": "30000000-0000-0000-0000-000000000008"
+  },
+  {
+    "Id": "60000000-0000-0000-0000-000000000008",
+    "Title": "Next.js App Router Foundations",
+    "Url": "https://nextjs.org/learn",
+    "Difficulty": "Advanced",
+    "Type": "Course",
+    "DurationMinutes": 210,
+    "Provider": "Vercel",
+    "SkillId": "30000000-0000-0000-0000-000000000009"
+  },
+  {
+    "Id": "60000000-0000-0000-0000-000000000009",
+    "Title": "Machine Learning Specialization Notes",
+    "Url": "https://scikit-learn.org/stable/user_guide.html",
+    "Difficulty": "Intermediate",
+    "Type": "Documentation",
+    "DurationMinutes": 300,
+    "Provider": "Scikit-Learn",
+    "SkillId": "30000000-0000-0000-0000-000000000011"
+  },
+  {
+    "Id": "60000000-0000-0000-0000-000000000010",
+    "Title": "Building Production RAG Applications",
+    "Url": "https://ai.google.dev/gemini-api/docs",
+    "Difficulty": "Expert",
+    "Type": "Tutorial",
+    "DurationMinutes": 160,
+    "Provider": "Google AI",
+    "SkillId": "30000000-0000-0000-0000-000000000012"
+  }
+]

@@ -1,0 +1,27 @@
+[
+  {
+    "Id": "40000000-0000-0000-0000-000000000001",
+    "Title": "First Step",
+    "Description": "Completed your first skill assessment and started your learning roadmap."
+  },
+  {
+    "Id": "40000000-0000-0000-0000-000000000002",
+    "Title": "7-Day Streak",
+    "Description": "Maintained a daily learning streak for 7 consecutive days."
+  },
+  {
+    "Id": "40000000-0000-0000-0000-000000000003",
+    "Title": "Assessment Ace",
+    "Description": "Scored 85% or higher on a technical skill assessment."
+  },
+  {
+    "Id": "40000000-0000-0000-0000-000000000004",
+    "Title": "Project Builder",
+    "Description": "Submitted your first hands-on roadmap project for AI code review."
+  },
+  {
+    "Id": "40000000-0000-0000-0000-000000000005",
+    "Title": "Skill Master",
+    "Description": "Completed 3 or more skills in your chosen career track."
+  }
+]

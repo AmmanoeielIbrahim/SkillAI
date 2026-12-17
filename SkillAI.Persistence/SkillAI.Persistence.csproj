@@ -14,4 +14,10 @@
     <ProjectReference Include="..\SkillAI.Core\SkillAI.Core.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Content Include="Data\SeedData\**\*.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
 </Project>

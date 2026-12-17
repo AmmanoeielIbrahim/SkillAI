@@ -1,0 +1,32 @@
+[
+  {
+    "Id": "50000000-0000-0000-0000-000000000001",
+    "FirstName": "Ahmed",
+    "LastName": "Hassan",
+    "UserName": "ahmed.dev",
+    "Email": "ahmed.dev@skillai.local",
+    "PhoneNumber": "01012345678",
+    "BirthDate": "2001-05-14",
+    "Password": "Dev@12345"
+  },
+  {
+    "Id": "50000000-0000-0000-0000-000000000002",
+    "FirstName": "Sara",
+    "LastName": "Mohamed",
+    "UserName": "sara.frontend",
+    "Email": "sara.frontend@skillai.local",
+    "PhoneNumber": "01198765432",
+    "BirthDate": "2002-09-22",
+    "Password": "Dev@12345"
+  },
+  {
+    "Id": "50000000-0000-0000-0000-000000000003",
+    "FirstName": "Omar",
+    "LastName": "Ali",
+    "UserName": "omar.ai",
+    "Email": "omar.ai@skillai.local",
+    "PhoneNumber": "01255544433",
+    "BirthDate": "1999-11-03",
+    "Password": "Dev@12345"
+  }
+]
