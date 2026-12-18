@@ -2,12 +2,6 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
-using SkillAI.Core.Abstractions;
-using SkillAI.Core.Models;
-using SkillAI.Services.Mappers;
-using SkillAI.ServicesAbstraction.Abstractions;
-using SkillAI.ServicesAbstraction.Exceptions;
-using SkillAI.Shared.Dtos.Result;
 using SkillAI.Shared.Dtos.User;
 using SkillAI.Shared.Setting;
 using System.IdentityModel.Tokens.Jwt;
@@ -106,19 +100,13 @@ namespace SkillAI.Services.Implementation
             return ApiResponse<LoginResponse>.Success(new LoginResponse(Token, RefreshToken), "");
         }
 
-        public Task<ApiResponse<bool>> ForgetPassword(ForgetPasswordRequest request)
+        public async Task<ApiResponse<bool>> Logout(RefreshTokenRequest request)
         {
-            throw new NotImplementedException();
-        }
-
-        public Task<ApiResponse<bool>> ResetPassword(ResetPasswordRequest request)
-        {
-            throw new NotImplementedException();
-        }
-
-        public Task<ApiResponse<bool>> VerfiedAccount(VerfiedAccountRequest request)
-        {
-            throw new NotImplementedException();
+            var storedRefreshToken = await _refreshTokenRepo.GetByTokenAsync(request.RefreshToken);
+            if (storedRefreshToken is null || storedRefreshToken.ExpiresAt < DateTime.UtcNow)
+                return ApiResponse<bool>.Failure("This Refresh Token is invalid.");
+            await _refreshTokenRepo.DeleteByUserIdAsync(storedRefreshToken.UserId);
+            return ApiResponse<bool>.Success(true);
         }
 
         public async Task<ApiResponse<string>> UploadProfileImage(Guid userId, IFormFile file)
@@ -181,6 +169,21 @@ namespace SkillAI.Services.Implementation
 
             var profile = _mappers.ToDto(user);
             return ApiResponse<ProfileResponse>.Success(profile);
+        }
+
+        public Task<ApiResponse<bool>> ForgetPassword(ForgetPasswordRequest request)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task<ApiResponse<bool>> ResetPassword(ResetPasswordRequest request)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task<ApiResponse<bool>> VerfiedAccount(VerfiedAccountRequest request)
+        {
+            throw new NotImplementedException();
         }
     }
 }

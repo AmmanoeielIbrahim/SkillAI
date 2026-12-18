@@ -1,3 +1,4 @@
+using FluentValidation;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -11,6 +12,7 @@ using SkillAI.Services.Implementation;
 using SkillAI.Services.Mappers;
 using SkillAI.ServicesAbstraction.Abstractions;
 using SkillAI.Shared.Setting;
+using SkillAI.Shared.Validators.User;
 using System.Text;
 
 namespace SkillAI.Api
@@ -60,6 +62,7 @@ namespace SkillAI.Api
             builder.Services.AddScoped<IUserServices, UserServices>();
             builder.Services.AddScoped<UserMappers>();
             builder.Services.AddScoped<IRefreshTokenRepo, RefreshTokenRepo>();
+            builder.Services.AddValidatorsFromAssemblyContaining<LoginRequestValidator>();
 
             #endregion services
 

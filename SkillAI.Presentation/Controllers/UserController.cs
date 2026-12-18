@@ -1,21 +1,26 @@
-﻿using FluentValidation;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using SkillAI.ServicesAbstraction.Abstractions;
-using SkillAI.Shared.Dtos.Result;
+
 using SkillAI.Shared.Dtos.User;
 
 namespace SkillAI.Presentation.Controllers
 {
     public class UserController(IUserServices _userServices, IValidator<LoginRequest> _validatorLogin,
-       IValidator<RegisterRequest> _validatorRegister) : ApiController
+       IValidator<RegisterRequest> _validatorRegister, IValidator<RefreshTokenRequest> _validatorRefresh) : ApiController
     {
         [HttpPost("Login")]
         public async Task<ActionResult<ApiResponse<LoginResponse>>> Login(LoginRequest request)
         {
             CheckValidator(_validatorLogin, request);
             var result = await _userServices.Login(request);
+            return Ok(result);
+        }
+
+        [HttpPost("Logout")]
+        public async Task<ActionResult<ApiResponse<LoginResponse>>> Logout(RefreshTokenRequest request)
+        {
+            CheckValidator(_validatorRefresh, request);
+            var result = await _userServices.Logout(request);
             return Ok(result);
         }
 
@@ -28,8 +33,12 @@ namespace SkillAI.Presentation.Controllers
         }
 
         [HttpPost("RefreshToken")]
-        public async Task<ActionResult<ApiResponse<LoginResponse>>> RefreshToken(RefreshTokenRequest refreshToken)
-            => Ok(await _userServices.LoginWithRefreshToken(refreshToken));
+        public async Task<ActionResult<ApiResponse<LoginResponse>>> RefreshToken(RefreshTokenRequest request)
+        {
+            CheckValidator(_validatorRefresh, request);
+            var result = await _userServices.LoginWithRefreshToken(request);
+            return Ok(result);
+        }
 
         [Authorize]
         [HttpPost("ProfileImage")]

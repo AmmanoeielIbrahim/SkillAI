@@ -1,5 +1,4 @@
-﻿using FluentValidation;
-using SkillAI.Shared.Dtos.User;
+﻿using SkillAI.Shared.Dtos.User;
 
 namespace SkillAI.Shared.Validators.User
 {

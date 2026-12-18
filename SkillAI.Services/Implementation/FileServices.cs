@@ -1,7 +1,5 @@
 ﻿using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
-using SkillAI.ServicesAbstraction.Abstractions;
-using SkillAI.ServicesAbstraction.Exceptions;
 
 namespace SkillAI.Services.Implementation
 {

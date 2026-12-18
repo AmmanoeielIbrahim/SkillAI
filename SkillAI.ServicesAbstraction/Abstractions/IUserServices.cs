@@ -8,6 +8,8 @@ namespace SkillAI.ServicesAbstraction.Abstractions
     {
         Task<ApiResponse<LoginResponse>> Login(LoginRequest request);
 
+        Task<ApiResponse<bool>> Logout(RefreshTokenRequest request);
+
         Task<ApiResponse<bool>> Register(RegisterRequest request);
 
         Task<ApiResponse<bool>> ForgetPassword(ForgetPasswordRequest request);

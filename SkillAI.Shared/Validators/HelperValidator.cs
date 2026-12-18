@@ -1,4 +1,6 @@
-﻿namespace SkillAI.Shared.Validators
+﻿global using FluentValidation;
+
+namespace SkillAI.Shared.Validators
 {
     internal static class HelperValidator
     {

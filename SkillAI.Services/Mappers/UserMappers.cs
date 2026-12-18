@@ -1,5 +1,4 @@
 ﻿using Riok.Mapperly.Abstractions;
-using SkillAI.Core.Models;
 using SkillAI.Shared.Dtos.User;
 
 namespace SkillAI.Services.Mappers

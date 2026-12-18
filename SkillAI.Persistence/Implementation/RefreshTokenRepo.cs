@@ -1,6 +1,4 @@
-﻿using SkillAI.Core.Abstractions;
-using SkillAI.Persistence.Data;
-using System.Security.Cryptography;
+﻿using System.Security.Cryptography;
 using System.Text;
 
 namespace SkillAI.Persistence.Implementation
