@@ -1,4 +1,4 @@
-﻿namespace SkillAI.Shared.Result
+﻿namespace SkillAI.Shared.Dtos.Result
 {
     public record ApiResponse<TData>(bool IsSuccess, string Message)
     {

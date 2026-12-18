@@ -1,7 +1,7 @@
 ﻿using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using SkillAI.ServicesAbstraction.Exceptions;
-using SkillAI.Shared.Result;
+using SkillAI.Shared.Dtos.Result;
 
 namespace SkillAI.Api
 {

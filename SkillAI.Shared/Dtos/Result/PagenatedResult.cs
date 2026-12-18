@@ -1,4 +1,4 @@
-﻿namespace SkillAI.Shared.Result
+﻿namespace SkillAI.Shared.Dtos.Result
 {
     public record PagenatedResult<TData>(int PageIndex, int PageSize, int TotalCount, IEnumerable<TData> Dates)
     {

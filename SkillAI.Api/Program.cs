@@ -3,8 +3,13 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Scalar.AspNetCore;
+using SkillAI.Core.Abstractions;
 using SkillAI.Core.Models;
 using SkillAI.Persistence.Data;
+using SkillAI.Persistence.Implementation;
+using SkillAI.Services.Implementation;
+using SkillAI.Services.Mappers;
+using SkillAI.ServicesAbstraction.Abstractions;
 using SkillAI.Shared.Setting;
 using System.Text;
 
@@ -51,6 +56,10 @@ namespace SkillAI.Api
                 };
             });
             builder.Services.AddScoped<DataSeeding>();
+            builder.Services.AddScoped<IFileServices, FileServices>();
+            builder.Services.AddScoped<IUserServices, UserServices>();
+            builder.Services.AddScoped<UserMappers>();
+            builder.Services.AddScoped<IRefreshTokenRepo, RefreshTokenRepo>();
 
             #endregion services
 

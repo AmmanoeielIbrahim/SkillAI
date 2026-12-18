@@ -24,6 +24,7 @@ namespace SkillAI.Persistence.Data
         public DbSet<Track> Tracks { get; set; }
         public DbSet<UserAchievement> UserAchievements { get; set; }
         public DbSet<UserSkill> UserSkills { get; set; }
+        public DbSet<RefreshToken> RefreshTokens { get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
