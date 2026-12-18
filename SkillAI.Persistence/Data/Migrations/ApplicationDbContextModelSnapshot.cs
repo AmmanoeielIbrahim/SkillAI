@@ -423,6 +423,27 @@ namespace SkillAI.Persistence.Data.Migrations
                     b.ToTable("Questions");
                 });
 
+            modelBuilder.Entity("SkillAI.Core.Models.RefreshToken", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("ExpiresAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("TokenHash")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("RefreshTokens");
+                });
+
             modelBuilder.Entity("SkillAI.Core.Models.Resource", b =>
                 {
                     b.Property<Guid>("Id")
