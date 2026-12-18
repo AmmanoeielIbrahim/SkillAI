@@ -11,8 +11,8 @@ using System.Text;
 
 namespace SkillAI.Services.Implementation
 {
-    public class UserServices(UserManager<User> _userManager, IOptions<JWT> jwt,
-        UserMappers _mappers, IRefreshTokenRepo _refreshTokenRepo, IFileServices _fileServices) : IUserServices
+    public class UserServices(UserManager<User> _userManager, IOptions<JWT> jwt, UserMappers _mappers,
+        IRefreshTokenRepo _refreshTokenRepo, IFileServices _fileServices, IOtpService _otpService) : IUserServices
     {
         public async Task<ApiResponse<LoginResponse>> Login(LoginRequest request)
         {
@@ -22,8 +22,8 @@ namespace SkillAI.Services.Implementation
             var flag = await _userManager.CheckPasswordAsync(user, request.Password);
             if (!flag) throw new BadRequestException("Email or Password is incorrect.");
 
-            // After Add Send OTP.
-            //if (!user.EmailConfirmed) throw new BadRequestException("Your Account not Verfied yet.");
+            if (!user.EmailConfirmed)
+                throw new UnauthenticationException("Account isn't Verified");
 
             var Token = await CreateTokenAsync(user);
             string RefreshToken = await CreateRefreshToken();
@@ -48,8 +48,8 @@ namespace SkillAI.Services.Implementation
                 throw new BadRequestException($"Failed to register {user.FirstName} : {errors}");
             }
             await _userManager.AddToRoleAsync(user, "User");
-            // After Add Send OTP.
-            //_otpService.SendOtp(user.Id, user.Email!);
+
+            await _otpService.SendOtp(user.Id, user.Email!);
             return ApiResponse<bool>.Success(true, "Sent your otp.");
         }
 
@@ -171,19 +171,45 @@ namespace SkillAI.Services.Implementation
             return ApiResponse<ProfileResponse>.Success(profile);
         }
 
-        public Task<ApiResponse<bool>> ForgetPassword(ForgetPasswordRequest request)
+        public async Task<ApiResponse<bool>> ForgetPassword(ForgetPasswordRequest request)
         {
-            throw new NotImplementedException();
+            var user = await _userManager.FindByEmailAsync(request.Email) ??
+                throw new NotFoundException("Not Found Account with this email.");
+
+            await _otpService.SendOtp(user.Id, user.Email!);
+
+            return ApiResponse<bool>.Success(true, "Sent OTP.");
         }
 
-        public Task<ApiResponse<bool>> ResetPassword(ResetPasswordRequest request)
+        public async Task<ApiResponse<bool>> ResetPassword(ResetPasswordRequest request)
         {
-            throw new NotImplementedException();
+            var user = await _userManager.FindByEmailAsync(request.Email) ??
+               throw new NotFoundException("Not Found Account with this email.");
+
+            bool flag = await _otpService.VerifyOtp(user.Id, request.OTP);
+            if (!flag)
+                throw new BadRequestException("OTP is incorrect please try again.");
+
+            var token = await _userManager.GeneratePasswordResetTokenAsync(user);
+            var result = await _userManager.ResetPasswordAsync(user, token, request.NewPassword);
+
+            if (!result.Succeeded)
+            {
+                var errors = string.Join(',', result.Errors.Select(e => e.Description));
+                throw new BadRequestException(errors);
+            }
+
+            return ApiResponse<bool>.Success(true, "Password changed successfully.");
         }
 
-        public Task<ApiResponse<bool>> VerfiedAccount(VerfiedAccountRequest request)
+        public async Task<ApiResponse<bool>> VerfiedAccount(VerfiedAccountRequest request)
         {
-            throw new NotImplementedException();
+            var user = await _userManager.FindByEmailAsync(request.Email) ??
+                throw new NotFoundException("Not Found Account with this email.");
+
+            bool flag = await _otpService.VerifyOtp(user.Id, request.OTP);
+            string message = (flag ? "Account is Verfied now." : "OTP is incorrect please try again.");
+            return ApiResponse<bool>.Success(flag, message);
         }
     }
 }

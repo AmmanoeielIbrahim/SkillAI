@@ -8,6 +8,7 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+    <PackageReference Include="Resend" Version="0.32.0" />
     <PackageReference Include="Riok.Mapperly" Version="5.0.0-next.15" />
     <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.25.0" />
   </ItemGroup>

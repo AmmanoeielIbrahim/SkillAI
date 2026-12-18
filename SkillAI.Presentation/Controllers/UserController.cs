@@ -1,12 +1,13 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-
 using SkillAI.Shared.Dtos.User;
 
 namespace SkillAI.Presentation.Controllers
 {
     public class UserController(IUserServices _userServices, IValidator<LoginRequest> _validatorLogin,
-       IValidator<RegisterRequest> _validatorRegister, IValidator<RefreshTokenRequest> _validatorRefresh) : ApiController
+       IValidator<RegisterRequest> _validatorRegister, IValidator<RefreshTokenRequest> _validatorRefresh
+        , IValidator<VerfiedAccountRequest> _validatorVerfied, IValidator<ResetPasswordRequest> _validatorReset
+        , IValidator<ForgetPasswordRequest> _validatorForget) : ApiController
     {
         [HttpPost("Login")]
         public async Task<ActionResult<ApiResponse<LoginResponse>>> Login(LoginRequest request)
@@ -64,6 +65,30 @@ namespace SkillAI.Presentation.Controllers
         {
             var userId = GetCurrentUserId();
             var result = await _userServices.GetProfile(userId);
+            return Ok(result);
+        }
+
+        [HttpPost("VerfiedAccount")]
+        public async Task<ActionResult<ApiResponse<bool>>> VerfiedAccount(VerfiedAccountRequest request)
+        {
+            CheckValidator(_validatorVerfied, request);
+            var result = await _userServices.VerfiedAccount(request);
+            return Ok(result);
+        }
+
+        [HttpPost("ForgetPassword")]
+        public async Task<ActionResult<ApiResponse<bool>>> ForgetPassword(ForgetPasswordRequest request)
+        {
+            CheckValidator(_validatorForget, request);
+            var result = await _userServices.ForgetPassword(request);
+            return Ok(result);
+        }
+
+        [HttpPost("ResetPassword")]
+        public async Task<ActionResult<ApiResponse<bool>>> RessetPassword(ResetPasswordRequest request)
+        {
+            CheckValidator(_validatorReset, request);
+            var result = await _userServices.ResetPassword(request);
             return Ok(result);
         }
     }

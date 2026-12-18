@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using Resend;
 using Scalar.AspNetCore;
 using SkillAI.Core.Abstractions;
 using SkillAI.Core.Models;
@@ -27,6 +28,7 @@ namespace SkillAI.Api
 
             builder.Services.AddControllers();
             builder.Services.AddOpenApi();
+            builder.Services.AddMemoryCache();
             builder.Services.AddDbContext<ApplicationDbContext>(e =>
                 e.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
             builder.Services.AddIdentity<User, IdentityRole<Guid>>(options =>
@@ -38,6 +40,7 @@ namespace SkillAI.Api
                 options.User.RequireUniqueEmail = true;
             }).AddEntityFrameworkStores<ApplicationDbContext>().AddDefaultTokenProviders();
             builder.Services.Configure<JWT>(builder.Configuration.GetSection("JWT"));
+            builder.Services.Configure<ResendMailing>(builder.Configuration.GetSection("Resend"));
             builder.Services.Configure<Admin>(builder.Configuration.GetSection("Admin"));
             builder.Services.AddAuthentication(options =>
             {
@@ -57,9 +60,13 @@ namespace SkillAI.Api
                     ClockSkew = TimeSpan.Zero
                 };
             });
+            var apiKey = builder.Configuration["Resend:ApiKey"];
+            builder.Services.AddResend(options => { options.ApiToken = apiKey!; });
+            builder.Services.AddScoped<IEmailService, ResendEmailService>();
             builder.Services.AddScoped<DataSeeding>();
             builder.Services.AddScoped<IFileServices, FileServices>();
             builder.Services.AddScoped<IUserServices, UserServices>();
+            builder.Services.AddScoped<IOtpService, OtpService>();
             builder.Services.AddScoped<UserMappers>();
             builder.Services.AddScoped<IRefreshTokenRepo, RefreshTokenRepo>();
             builder.Services.AddValidatorsFromAssemblyContaining<LoginRequestValidator>();
