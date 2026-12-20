@@ -12,6 +12,7 @@
         public Guid UserId { get; set; }
         public Profile UserProfile { get; set; } = default!;
         public ICollection<Question> Questions { get; set; } = [];
+        public ICollection<AssessmentAnswer> AssessmentAnswers { get; set; } = [];
 
         #endregion Relations
     }

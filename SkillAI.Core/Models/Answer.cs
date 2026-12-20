@@ -9,7 +9,7 @@
         #region Relations
 
         public Guid QuestionId { get; set; }
-        public Question Question { get; set; } = null!;
+        public Question Question { get; set; } = default!;
 
         #endregion Relations
     }
