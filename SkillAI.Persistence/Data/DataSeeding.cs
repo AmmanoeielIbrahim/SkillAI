@@ -56,7 +56,8 @@ namespace SkillAI.Persistence.Data
                 FirstName = admin.FirstName,
                 LastName = admin.LastName,
                 PhoneNumber = admin.PhoneNumber,
-                UserName = admin.UserName
+                UserName = admin.UserName,
+                EmailConfirmed = true
             };
             var result = await _userManager.CreateAsync(user, admin.Password);
             if (result.Succeeded)

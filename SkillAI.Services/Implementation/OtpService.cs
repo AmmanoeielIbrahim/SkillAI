@@ -1,7 +1,9 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Hosting;
 using SkillAI.Shared.Setting;
 using System.Security.Cryptography;
 using System.Text;
@@ -9,7 +11,7 @@ using System.Text;
 namespace SkillAI.Services.Implementation
 {
     public class OtpService(IMemoryCache _cache, IConfiguration config,
-        IEmailService _emailService, UserManager<User> _userManager) : IOtpService
+        IEmailService _emailService, UserManager<User> _userManager, IWebHostEnvironment _environment) : IOtpService
     {
         private static readonly TimeSpan Ttl = TimeSpan.FromMinutes(10);
         private const int MaxAttempts = 3;
@@ -31,7 +33,10 @@ namespace SkillAI.Services.Implementation
             var otp = RandomNumberGenerator.GetInt32(100_000, 999_999).ToString("D6");
             var record = new OtpRecord(Hash(userId, otp), DateTime.UtcNow.Add(Ttl), 0);
             _cache.Set(Key(userId), record, Ttl);
-            await _emailService.SendEmailAsync(email, "Verify OTP.", otp);
+            if (_environment.IsDevelopment())
+                await _emailService.SendEmailAsync(config["Admin:Email"]!, "Verify OTP.", otp);
+            else
+                await _emailService.SendEmailAsync(email, "Verify OTP.", otp);
         }
 
         public async Task<bool> VerifyOtp(Guid userId, string otp)
