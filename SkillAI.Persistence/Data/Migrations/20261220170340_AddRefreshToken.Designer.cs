@@ -12,8 +12,8 @@ using SkillAI.Persistence.Data;
 namespace SkillAI.Persistence.Data.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20261217145357_IntitalMigration")]
-    partial class IntitalMigration
+    [Migration("20261220170340_AddRefreshToken")]
+    partial class AddRefreshToken
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -191,6 +191,30 @@ namespace SkillAI.Persistence.Data.Migrations
                     b.ToTable("Achievements");
                 });
 
+            modelBuilder.Entity("SkillAI.Core.Models.Answer", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<bool>("IsCorrect")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid>("QuestionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("QuestionId");
+
+                    b.ToTable("Answers");
+                });
+
             modelBuilder.Entity("SkillAI.Core.Models.Assessment", b =>
                 {
                     b.Property<Guid>("Id")
@@ -216,6 +240,58 @@ namespace SkillAI.Persistence.Data.Migrations
                     b.ToTable("Assessments");
                 });
 
+            modelBuilder.Entity("SkillAI.Core.Models.AssessmentAnswer", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("AnswerId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("AssessmentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("QuestionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AnswerId");
+
+                    b.HasIndex("QuestionId");
+
+                    b.HasIndex("AssessmentId", "QuestionId")
+                        .IsUnique();
+
+                    b.ToTable("AssessmentAnswers");
+                });
+
+            modelBuilder.Entity("SkillAI.Core.Models.AssessmentAttempt", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("FinishedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("StartedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("SYSUTCDATETIME()");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId")
+                        .IsUnique();
+
+                    b.ToTable("AssessmentAttempts");
+                });
+
             modelBuilder.Entity("SkillAI.Core.Models.Career", b =>
                 {
                     b.Property<Guid>("Id")
@@ -235,6 +311,57 @@ namespace SkillAI.Persistence.Data.Migrations
                     b.HasIndex("TrackId");
 
                     b.ToTable("Careers");
+                });
+
+            modelBuilder.Entity("SkillAI.Core.Models.CareerAssessmentAnswer", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("AssessmentAttemptId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("CareerQuestionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("QuestionOptionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CareerQuestionId");
+
+                    b.HasIndex("QuestionOptionId");
+
+                    b.HasIndex("AssessmentAttemptId", "CareerQuestionId")
+                        .IsUnique();
+
+                    b.ToTable("CareerAssessmentAnswers");
+                });
+
+            modelBuilder.Entity("SkillAI.Core.Models.CareerQuestion", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.HasKey("Id");
+
+                    b.ToTable("CareerQuestions");
                 });
 
             modelBuilder.Entity("SkillAI.Core.Models.CareerSkill", b =>
@@ -286,6 +413,24 @@ namespace SkillAI.Persistence.Data.Migrations
                     b.ToTable("Notifications");
                 });
 
+            modelBuilder.Entity("SkillAI.Core.Models.OptionTrackWeight", b =>
+                {
+                    b.Property<Guid>("QuestionOptionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("TrackId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Points")
+                        .HasColumnType("int");
+
+                    b.HasKey("QuestionOptionId", "TrackId");
+
+                    b.HasIndex("TrackId");
+
+                    b.ToTable("OptionTrackWeights");
+                });
+
             modelBuilder.Entity("SkillAI.Core.Models.Profile", b =>
                 {
                     b.Property<Guid>("UserId")
@@ -304,6 +449,9 @@ namespace SkillAI.Persistence.Data.Migrations
                         .IsRequired()
                         .HasMaxLength(30)
                         .HasColumnType("nvarchar(30)");
+
+                    b.Property<int>("MaxStreak")
+                        .HasColumnType("int");
 
                     b.Property<decimal>("ProgressPercentage")
                         .HasPrecision(5, 2)
@@ -377,39 +525,24 @@ namespace SkillAI.Persistence.Data.Migrations
                     b.Property<Guid>("AssessmentId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<string>("Body")
+                    b.Property<string>("Content")
                         .IsRequired()
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
 
-                    b.Property<string>("ChoiceA")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
-                    b.Property<string>("ChoiceB")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
-                    b.Property<string>("ChoiceC")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
-                    b.Property<string>("ChoiceD")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
-                    b.Property<string>("CorrectAnswer")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("nvarchar(30)");
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("SYSUTCDATETIME()");
 
                     b.Property<string>("ExplanationAnswer")
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
 
                     b.Property<int>("Score")
                         .HasColumnType("int");
@@ -424,6 +557,77 @@ namespace SkillAI.Persistence.Data.Migrations
                     b.HasIndex("SkillId");
 
                     b.ToTable("Questions");
+                });
+
+            modelBuilder.Entity("SkillAI.Core.Models.QuestionOption", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("CareerQuestionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CareerQuestionId");
+
+                    b.ToTable("QuestionOptions");
+                });
+
+            modelBuilder.Entity("SkillAI.Core.Models.RecommendedTrack", b =>
+                {
+                    b.Property<Guid>("AssessmentAttemptId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("TrackId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("MatchPercentage")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("decimal(5,2)");
+
+                    b.Property<int>("TotalPoints")
+                        .HasColumnType("int");
+
+                    b.HasKey("AssessmentAttemptId", "TrackId");
+
+                    b.HasIndex("TrackId");
+
+                    b.ToTable("RecommendedTracks");
+                });
+
+            modelBuilder.Entity("SkillAI.Core.Models.RefreshToken", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("ExpiresAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("TokenHash")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TokenHash")
+                        .IsUnique();
+
+                    b.HasIndex("UserId")
+                        .IsUnique();
+
+                    b.ToTable("RefreshTokens");
                 });
 
             modelBuilder.Entity("SkillAI.Core.Models.Resource", b =>
@@ -760,11 +964,60 @@ namespace SkillAI.Persistence.Data.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("SkillAI.Core.Models.Answer", b =>
+                {
+                    b.HasOne("SkillAI.Core.Models.Question", "Question")
+                        .WithMany("Answers")
+                        .HasForeignKey("QuestionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Question");
+                });
+
             modelBuilder.Entity("SkillAI.Core.Models.Assessment", b =>
                 {
                     b.HasOne("SkillAI.Core.Models.Profile", "UserProfile")
                         .WithMany("Assessments")
                         .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("UserProfile");
+                });
+
+            modelBuilder.Entity("SkillAI.Core.Models.AssessmentAnswer", b =>
+                {
+                    b.HasOne("SkillAI.Core.Models.Answer", "Answer")
+                        .WithMany()
+                        .HasForeignKey("AnswerId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("SkillAI.Core.Models.Assessment", "Assessment")
+                        .WithMany("AssessmentAnswers")
+                        .HasForeignKey("AssessmentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("SkillAI.Core.Models.Question", "Question")
+                        .WithMany()
+                        .HasForeignKey("QuestionId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("Answer");
+
+                    b.Navigation("Assessment");
+
+                    b.Navigation("Question");
+                });
+
+            modelBuilder.Entity("SkillAI.Core.Models.AssessmentAttempt", b =>
+                {
+                    b.HasOne("SkillAI.Core.Models.Profile", "UserProfile")
+                        .WithOne("AssessmentAttempt")
+                        .HasForeignKey("SkillAI.Core.Models.AssessmentAttempt", "UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -780,6 +1033,33 @@ namespace SkillAI.Persistence.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("Track");
+                });
+
+            modelBuilder.Entity("SkillAI.Core.Models.CareerAssessmentAnswer", b =>
+                {
+                    b.HasOne("SkillAI.Core.Models.AssessmentAttempt", "AssessmentAttempt")
+                        .WithMany("Answers")
+                        .HasForeignKey("AssessmentAttemptId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("SkillAI.Core.Models.CareerQuestion", "CareerQuestion")
+                        .WithMany()
+                        .HasForeignKey("CareerQuestionId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("SkillAI.Core.Models.QuestionOption", "QuestionOption")
+                        .WithMany()
+                        .HasForeignKey("QuestionOptionId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("AssessmentAttempt");
+
+                    b.Navigation("CareerQuestion");
+
+                    b.Navigation("QuestionOption");
                 });
 
             modelBuilder.Entity("SkillAI.Core.Models.CareerSkill", b =>
@@ -810,6 +1090,25 @@ namespace SkillAI.Persistence.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("SkillAI.Core.Models.OptionTrackWeight", b =>
+                {
+                    b.HasOne("SkillAI.Core.Models.QuestionOption", "QuestionOption")
+                        .WithMany("TrackWeights")
+                        .HasForeignKey("QuestionOptionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("SkillAI.Core.Models.Track", "Track")
+                        .WithMany()
+                        .HasForeignKey("TrackId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("QuestionOption");
+
+                    b.Navigation("Track");
                 });
 
             modelBuilder.Entity("SkillAI.Core.Models.Profile", b =>
@@ -858,6 +1157,45 @@ namespace SkillAI.Persistence.Data.Migrations
                     b.Navigation("Assessment");
 
                     b.Navigation("Skill");
+                });
+
+            modelBuilder.Entity("SkillAI.Core.Models.QuestionOption", b =>
+                {
+                    b.HasOne("SkillAI.Core.Models.CareerQuestion", "CareerQuestion")
+                        .WithMany("Options")
+                        .HasForeignKey("CareerQuestionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("CareerQuestion");
+                });
+
+            modelBuilder.Entity("SkillAI.Core.Models.RecommendedTrack", b =>
+                {
+                    b.HasOne("SkillAI.Core.Models.AssessmentAttempt", "AssessmentAttempt")
+                        .WithMany("RecommendedTracks")
+                        .HasForeignKey("AssessmentAttemptId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("SkillAI.Core.Models.Track", "Track")
+                        .WithMany()
+                        .HasForeignKey("TrackId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("AssessmentAttempt");
+
+                    b.Navigation("Track");
+                });
+
+            modelBuilder.Entity("SkillAI.Core.Models.RefreshToken", b =>
+                {
+                    b.HasOne("SkillAI.Core.Models.User", null)
+                        .WithOne()
+                        .HasForeignKey("SkillAI.Core.Models.RefreshToken", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("SkillAI.Core.Models.Resource", b =>
@@ -937,7 +1275,16 @@ namespace SkillAI.Persistence.Data.Migrations
 
             modelBuilder.Entity("SkillAI.Core.Models.Assessment", b =>
                 {
+                    b.Navigation("AssessmentAnswers");
+
                     b.Navigation("Questions");
+                });
+
+            modelBuilder.Entity("SkillAI.Core.Models.AssessmentAttempt", b =>
+                {
+                    b.Navigation("Answers");
+
+                    b.Navigation("RecommendedTracks");
                 });
 
             modelBuilder.Entity("SkillAI.Core.Models.Career", b =>
@@ -945,15 +1292,32 @@ namespace SkillAI.Persistence.Data.Migrations
                     b.Navigation("Skills");
                 });
 
+            modelBuilder.Entity("SkillAI.Core.Models.CareerQuestion", b =>
+                {
+                    b.Navigation("Options");
+                });
+
             modelBuilder.Entity("SkillAI.Core.Models.Profile", b =>
                 {
                     b.Navigation("Achievements");
+
+                    b.Navigation("AssessmentAttempt");
 
                     b.Navigation("Assessments");
 
                     b.Navigation("RoadmapTasks");
 
                     b.Navigation("Skills");
+                });
+
+            modelBuilder.Entity("SkillAI.Core.Models.Question", b =>
+                {
+                    b.Navigation("Answers");
+                });
+
+            modelBuilder.Entity("SkillAI.Core.Models.QuestionOption", b =>
+                {
+                    b.Navigation("TrackWeights");
                 });
 
             modelBuilder.Entity("SkillAI.Core.Models.Skill", b =>

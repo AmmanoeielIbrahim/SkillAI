@@ -11,9 +11,7 @@ namespace SkillAI.Core.Models
         public Guid UserId { get; set; }
         public Profile UserProfile { get; set; } = default!;
 
-        public Guid? RecommendedTrackId { get; set; }
-        public Track? RecommendedTrack { get; set; }
-
+        public ICollection<RecommendedTrack> RecommendedTracks { get; set; } = [];
         public ICollection<CareerAssessmentAnswer> Answers { get; set; } = [];
 
         #endregion Relations

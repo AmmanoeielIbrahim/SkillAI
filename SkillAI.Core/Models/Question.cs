@@ -5,6 +5,7 @@
         public Guid Id { get; set; }
         public string Content { get; set; } = string.Empty;
         public string? ExplanationAnswer { get; set; }
+        public bool IsActive { get; set; } = true;
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public int Score { get; set; }
 

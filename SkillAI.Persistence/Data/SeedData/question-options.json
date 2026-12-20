@@ -1,0 +1,47 @@
+[
+  {
+    "Id": "e0000000-0000-0000-0000-000000000001",
+    "Content": "Designing scalable APIs, databases, and system architecture",
+    "CareerQuestionId": "d0000000-0000-0000-0000-000000000001"
+  },
+  {
+    "Id": "e0000000-0000-0000-0000-000000000002",
+    "Content": "Crafting responsive, interactive, and accessible user interfaces",
+    "CareerQuestionId": "d0000000-0000-0000-0000-000000000001"
+  },
+  {
+    "Id": "e0000000-0000-0000-0000-000000000003",
+    "Content": "Analyzing data and training intelligent models to make predictions",
+    "CareerQuestionId": "d0000000-0000-0000-0000-000000000001"
+  },
+  {
+    "Id": "e0000000-0000-0000-0000-000000000004",
+    "Content": "Optimizing SQL queries, caching, and cloud deployments",
+    "CareerQuestionId": "d0000000-0000-0000-0000-000000000002"
+  },
+  {
+    "Id": "e0000000-0000-0000-0000-000000000005",
+    "Content": "Building reusable UI components and refining user flows",
+    "CareerQuestionId": "d0000000-0000-0000-0000-000000000002"
+  },
+  {
+    "Id": "e0000000-0000-0000-0000-000000000006",
+    "Content": "Experimenting with LLMs, embeddings, and evaluation metrics",
+    "CareerQuestionId": "d0000000-0000-0000-0000-000000000002"
+  },
+  {
+    "Id": "e0000000-0000-0000-0000-000000000007",
+    "Content": "A reliable backend service handling thousands of requests per second",
+    "CareerQuestionId": "d0000000-0000-0000-0000-000000000003"
+  },
+  {
+    "Id": "e0000000-0000-0000-0000-000000000008",
+    "Content": "A polished web app people love interacting with every day",
+    "CareerQuestionId": "d0000000-0000-0000-0000-000000000003"
+  },
+  {
+    "Id": "e0000000-0000-0000-0000-000000000009",
+    "Content": "An AI-powered feature that automates decisions or understands language",
+    "CareerQuestionId": "d0000000-0000-0000-0000-000000000003"
+  }
+]
