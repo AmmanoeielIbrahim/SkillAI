@@ -1,0 +1,17 @@
+[
+  {
+    "Id": "d0000000-0000-0000-0000-000000000001",
+    "Content": "Which kind of problem excites you the most when building software?",
+    "IsActive": true
+  },
+  {
+    "Id": "d0000000-0000-0000-0000-000000000002",
+    "Content": "Which activity sounds most enjoyable for a full workday?",
+    "IsActive": true
+  },
+  {
+    "Id": "d0000000-0000-0000-0000-000000000003",
+    "Content": "What kind of end result are you proudest to show off?",
+    "IsActive": true
+  }
+]

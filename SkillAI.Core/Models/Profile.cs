@@ -22,6 +22,7 @@ namespace SkillAI.Core.Models
         public ICollection<RoadmapTask> RoadmapTasks { get; set; } = [];
 
         public ICollection<Assessment> Assessments { get; set; } = [];
+        public AssessmentAttempt? AssessmentAttempt { get; set; }
         public ICollection<UserAchievement> Achievements { get; set; } = [];
         public ICollection<UserSkill> Skills { get; set; } = [];
 

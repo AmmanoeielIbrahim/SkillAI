@@ -11,8 +11,16 @@ namespace SkillAI.Persistence.Data
         }
 
         public DbSet<Achievement> Achievements { get; set; }
+        public DbSet<Answer> Answers { get; set; }
         public DbSet<Assessment> Assessments { get; set; }
+        public DbSet<AssessmentAnswer> AssessmentAnswers { get; set; }
+        public DbSet<AssessmentAttempt> AssessmentAttempts { get; set; }
         public DbSet<Career> Careers { get; set; }
+        public DbSet<CareerAssessmentAnswer> CareerAssessmentAnswers { get; set; }
+        public DbSet<CareerQuestion> CareerQuestions { get; set; }
+        public DbSet<OptionTrackWeight> OptionTrackWeights { get; set; }
+        public DbSet<QuestionOption> QuestionOptions { get; set; }
+        public DbSet<RecommendedTrack> RecommendedTracks { get; set; }
         public DbSet<Notification> Notifications { get; set; }
         public DbSet<Profile> Profiles { get; set; }
         public DbSet<Project> Projects { get; set; }

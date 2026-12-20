@@ -1,11 +1,12 @@
-﻿using Microsoft.EntityFrameworkCore.Migrations;
+﻿using System;
+using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
 namespace SkillAI.Persistence.Data.Migrations
 {
     /// <inheritdoc />
-    public partial class IntitalMigration : Migration
+    public partial class IntialMigrations : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -65,6 +66,34 @@ namespace SkillAI.Persistence.Data.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_AspNetUsers", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "CareerQuestions",
+                columns: table => new
+                {
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    Content = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: false),
+                    IsActive = table.Column<bool>(type: "bit", nullable: false, defaultValue: true),
+                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_CareerQuestions", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "RefreshTokens",
+                columns: table => new
+                {
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    TokenHash = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    ExpiresAt = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    UserId = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_RefreshTokens", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -223,6 +252,25 @@ namespace SkillAI.Persistence.Data.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "QuestionOptions",
+                columns: table => new
+                {
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    Content = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
+                    CareerQuestionId = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_QuestionOptions", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_QuestionOptions_CareerQuestions_CareerQuestionId",
+                        column: x => x.CareerQuestionId,
+                        principalTable: "CareerQuestions",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "Resources",
                 columns: table => new
                 {
@@ -290,6 +338,31 @@ namespace SkillAI.Persistence.Data.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "OptionTrackWeights",
+                columns: table => new
+                {
+                    QuestionOptionId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    TrackId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    Points = table.Column<int>(type: "int", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_OptionTrackWeights", x => new { x.QuestionOptionId, x.TrackId });
+                    table.ForeignKey(
+                        name: "FK_OptionTrackWeights_QuestionOptions_QuestionOptionId",
+                        column: x => x.QuestionOptionId,
+                        principalTable: "QuestionOptions",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_OptionTrackWeights_Tracks_TrackId",
+                        column: x => x.TrackId,
+                        principalTable: "Tracks",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "CareerSkill",
                 columns: table => new
                 {
@@ -320,6 +393,7 @@ namespace SkillAI.Persistence.Data.Migrations
                 {
                     UserId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     StreakCount = table.Column<int>(type: "int", nullable: false),
+                    MaxStreak = table.Column<int>(type: "int", nullable: false),
                     LastLogin = table.Column<DateOnly>(type: "date", nullable: true),
                     DailyMinutes = table.Column<int>(type: "int", nullable: false),
                     XP = table.Column<int>(type: "int", nullable: false),
@@ -342,6 +416,26 @@ namespace SkillAI.Persistence.Data.Migrations
                         principalTable: "Careers",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "AssessmentAttempts",
+                columns: table => new
+                {
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    StartedAt = table.Column<DateTime>(type: "datetime2", nullable: false, defaultValueSql: "SYSUTCDATETIME()"),
+                    FinishedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    UserId = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_AssessmentAttempts", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_AssessmentAttempts_Profiles_UserId",
+                        column: x => x.UserId,
+                        principalTable: "Profiles",
+                        principalColumn: "UserId",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -438,17 +532,70 @@ namespace SkillAI.Persistence.Data.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "CareerAssessmentAnswers",
+                columns: table => new
+                {
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    AssessmentAttemptId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    CareerQuestionId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    QuestionOptionId = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_CareerAssessmentAnswers", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_CareerAssessmentAnswers_AssessmentAttempts_AssessmentAttemptId",
+                        column: x => x.AssessmentAttemptId,
+                        principalTable: "AssessmentAttempts",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_CareerAssessmentAnswers_CareerQuestions_CareerQuestionId",
+                        column: x => x.CareerQuestionId,
+                        principalTable: "CareerQuestions",
+                        principalColumn: "Id");
+                    table.ForeignKey(
+                        name: "FK_CareerAssessmentAnswers_QuestionOptions_QuestionOptionId",
+                        column: x => x.QuestionOptionId,
+                        principalTable: "QuestionOptions",
+                        principalColumn: "Id");
+                });
+
+            migrationBuilder.CreateTable(
+                name: "RecommendedTracks",
+                columns: table => new
+                {
+                    AssessmentAttemptId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    TrackId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    TotalPoints = table.Column<int>(type: "int", nullable: false),
+                    MatchPercentage = table.Column<decimal>(type: "decimal(5,2)", precision: 5, scale: 2, nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_RecommendedTracks", x => new { x.AssessmentAttemptId, x.TrackId });
+                    table.ForeignKey(
+                        name: "FK_RecommendedTracks_AssessmentAttempts_AssessmentAttemptId",
+                        column: x => x.AssessmentAttemptId,
+                        principalTable: "AssessmentAttempts",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_RecommendedTracks_Tracks_TrackId",
+                        column: x => x.TrackId,
+                        principalTable: "Tracks",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "Questions",
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    Body = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: false),
+                    Content = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: false),
                     ExplanationAnswer = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
-                    ChoiceA = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
-                    ChoiceB = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
-                    ChoiceC = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
-                    ChoiceD = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
-                    CorrectAnswer = table.Column<string>(type: "nvarchar(30)", maxLength: 30, nullable: false),
+                    IsActive = table.Column<bool>(type: "bit", nullable: false, defaultValue: true),
+                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false, defaultValueSql: "SYSUTCDATETIME()"),
                     Score = table.Column<int>(type: "int", nullable: false),
                     SkillId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     AssessmentId = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
@@ -519,6 +666,61 @@ namespace SkillAI.Persistence.Data.Migrations
                         onDelete: ReferentialAction.Cascade);
                 });
 
+            migrationBuilder.CreateTable(
+                name: "Answers",
+                columns: table => new
+                {
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    Content = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
+                    IsCorrect = table.Column<bool>(type: "bit", nullable: false),
+                    QuestionId = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Answers", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Answers_Questions_QuestionId",
+                        column: x => x.QuestionId,
+                        principalTable: "Questions",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "AssessmentAnswers",
+                columns: table => new
+                {
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    AssessmentId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    QuestionId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    AnswerId = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_AssessmentAnswers", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_AssessmentAnswers_Answers_AnswerId",
+                        column: x => x.AnswerId,
+                        principalTable: "Answers",
+                        principalColumn: "Id");
+                    table.ForeignKey(
+                        name: "FK_AssessmentAnswers_Assessments_AssessmentId",
+                        column: x => x.AssessmentId,
+                        principalTable: "Assessments",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_AssessmentAnswers_Questions_QuestionId",
+                        column: x => x.QuestionId,
+                        principalTable: "Questions",
+                        principalColumn: "Id");
+                });
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Answers_QuestionId",
+                table: "Answers",
+                column: "QuestionId");
+
             migrationBuilder.CreateIndex(
                 name: "IX_AspNetRoleClaims_RoleId",
                 table: "AspNetRoleClaims",
@@ -559,9 +761,47 @@ namespace SkillAI.Persistence.Data.Migrations
                 filter: "[NormalizedUserName] IS NOT NULL");
 
             migrationBuilder.CreateIndex(
+                name: "IX_AssessmentAnswers_AnswerId",
+                table: "AssessmentAnswers",
+                column: "AnswerId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_AssessmentAnswers_AssessmentId_QuestionId",
+                table: "AssessmentAnswers",
+                columns: new[] { "AssessmentId", "QuestionId" },
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_AssessmentAnswers_QuestionId",
+                table: "AssessmentAnswers",
+                column: "QuestionId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_AssessmentAttempts_UserId",
+                table: "AssessmentAttempts",
+                column: "UserId",
+                unique: true);
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Assessments_UserId",
                 table: "Assessments",
                 column: "UserId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_CareerAssessmentAnswers_AssessmentAttemptId_CareerQuestionId",
+                table: "CareerAssessmentAnswers",
+                columns: new[] { "AssessmentAttemptId", "CareerQuestionId" },
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_CareerAssessmentAnswers_CareerQuestionId",
+                table: "CareerAssessmentAnswers",
+                column: "CareerQuestionId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_CareerAssessmentAnswers_QuestionOptionId",
+                table: "CareerAssessmentAnswers",
+                column: "QuestionOptionId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Careers_TrackId",
@@ -579,6 +819,11 @@ namespace SkillAI.Persistence.Data.Migrations
                 column: "UserId");
 
             migrationBuilder.CreateIndex(
+                name: "IX_OptionTrackWeights_TrackId",
+                table: "OptionTrackWeights",
+                column: "TrackId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Profiles_CareerId",
                 table: "Profiles",
                 column: "CareerId");
@@ -590,6 +835,11 @@ namespace SkillAI.Persistence.Data.Migrations
                 unique: true);
 
             migrationBuilder.CreateIndex(
+                name: "IX_QuestionOptions_CareerQuestionId",
+                table: "QuestionOptions",
+                column: "CareerQuestionId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Questions_AssessmentId",
                 table: "Questions",
                 column: "AssessmentId");
@@ -598,6 +848,11 @@ namespace SkillAI.Persistence.Data.Migrations
                 name: "IX_Questions_SkillId",
                 table: "Questions",
                 column: "SkillId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_RecommendedTracks_TrackId",
+                table: "RecommendedTracks",
+                column: "TrackId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Resources_SkillId",
@@ -649,16 +904,28 @@ namespace SkillAI.Persistence.Data.Migrations
                 name: "AspNetUserTokens");
 
             migrationBuilder.DropTable(
+                name: "AssessmentAnswers");
+
+            migrationBuilder.DropTable(
+                name: "CareerAssessmentAnswers");
+
+            migrationBuilder.DropTable(
                 name: "CareerSkill");
 
             migrationBuilder.DropTable(
                 name: "Notifications");
 
             migrationBuilder.DropTable(
+                name: "OptionTrackWeights");
+
+            migrationBuilder.DropTable(
                 name: "Projects");
 
             migrationBuilder.DropTable(
-                name: "Questions");
+                name: "RecommendedTracks");
+
+            migrationBuilder.DropTable(
+                name: "RefreshTokens");
 
             migrationBuilder.DropTable(
                 name: "Resources");
@@ -679,13 +946,28 @@ namespace SkillAI.Persistence.Data.Migrations
                 name: "AspNetRoles");
 
             migrationBuilder.DropTable(
-                name: "Assessments");
+                name: "Answers");
+
+            migrationBuilder.DropTable(
+                name: "QuestionOptions");
+
+            migrationBuilder.DropTable(
+                name: "AssessmentAttempts");
 
             migrationBuilder.DropTable(
                 name: "Tasks");
 
             migrationBuilder.DropTable(
                 name: "Achievements");
+
+            migrationBuilder.DropTable(
+                name: "Questions");
+
+            migrationBuilder.DropTable(
+                name: "CareerQuestions");
+
+            migrationBuilder.DropTable(
+                name: "Assessments");
 
             migrationBuilder.DropTable(
                 name: "Skills");
