@@ -302,6 +302,9 @@ namespace SkillAI.Persistence.Data.Migrations
                         .HasMaxLength(30)
                         .HasColumnType("nvarchar(30)");
 
+                    b.Property<int>("MaxStreak")
+                        .HasColumnType("int");
+
                     b.Property<decimal>("ProgressPercentage")
                         .HasPrecision(5, 2)
                         .HasColumnType("decimal(5,2)");

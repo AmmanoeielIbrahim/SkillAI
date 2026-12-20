@@ -1,5 +1,4 @@
 ﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
 using SkillAI.Shared.Dtos.User;
 
 namespace SkillAI.Presentation.Controllers

@@ -1,5 +1,4 @@
 ﻿using Microsoft.AspNetCore.Http;
-using SkillAI.Shared.Dtos.Result;
 using SkillAI.Shared.Dtos.User;
 
 namespace SkillAI.ServicesAbstraction.Abstractions
