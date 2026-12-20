@@ -1,0 +1,170 @@
+[
+  {
+    "Id": "c0000000-0000-0000-0000-000000000001",
+    "Content": "AddSingleton",
+    "IsCorrect": false,
+    "QuestionId": "80000000-0000-0000-0000-000000000001"
+  },
+  {
+    "Id": "c0000000-0000-0000-0000-000000000002",
+    "Content": "AddScoped",
+    "IsCorrect": true,
+    "QuestionId": "80000000-0000-0000-0000-000000000001"
+  },
+  {
+    "Id": "c0000000-0000-0000-0000-000000000003",
+    "Content": "AddTransient",
+    "IsCorrect": false,
+    "QuestionId": "80000000-0000-0000-0000-000000000001"
+  },
+  {
+    "Id": "c0000000-0000-0000-0000-000000000004",
+    "Content": "AddHostedService",
+    "IsCorrect": false,
+    "QuestionId": "80000000-0000-0000-0000-000000000001"
+  },
+  {
+    "Id": "c0000000-0000-0000-0000-000000000005",
+    "Content": "AsNoTracking()",
+    "IsCorrect": true,
+    "QuestionId": "80000000-0000-0000-0000-000000000002"
+  },
+  {
+    "Id": "c0000000-0000-0000-0000-000000000006",
+    "Content": "IgnoreAutoIncludes()",
+    "IsCorrect": false,
+    "QuestionId": "80000000-0000-0000-0000-000000000002"
+  },
+  {
+    "Id": "c0000000-0000-0000-0000-000000000007",
+    "Content": "AsSplitQuery()",
+    "IsCorrect": false,
+    "QuestionId": "80000000-0000-0000-0000-000000000002"
+  },
+  {
+    "Id": "c0000000-0000-0000-0000-000000000008",
+    "Content": "FromSqlRaw()",
+    "IsCorrect": false,
+    "QuestionId": "80000000-0000-0000-0000-000000000002"
+  },
+  {
+    "Id": "c0000000-0000-0000-0000-000000000009",
+    "Content": "WHERE",
+    "IsCorrect": false,
+    "QuestionId": "80000000-0000-0000-0000-000000000003"
+  },
+  {
+    "Id": "c0000000-0000-0000-0000-000000000010",
+    "Content": "ORDER BY",
+    "IsCorrect": false,
+    "QuestionId": "80000000-0000-0000-0000-000000000003"
+  },
+  {
+    "Id": "c0000000-0000-0000-0000-000000000011",
+    "Content": "HAVING",
+    "IsCorrect": true,
+    "QuestionId": "80000000-0000-0000-0000-000000000003"
+  },
+  {
+    "Id": "c0000000-0000-0000-0000-000000000012",
+    "Content": "DISTINCT",
+    "IsCorrect": false,
+    "QuestionId": "80000000-0000-0000-0000-000000000003"
+  },
+  {
+    "Id": "c0000000-0000-0000-0000-000000000013",
+    "Content": "useMemo",
+    "IsCorrect": false,
+    "QuestionId": "80000000-0000-0000-0000-000000000004"
+  },
+  {
+    "Id": "c0000000-0000-0000-0000-000000000014",
+    "Content": "useReducer",
+    "IsCorrect": false,
+    "QuestionId": "80000000-0000-0000-0000-000000000004"
+  },
+  {
+    "Id": "c0000000-0000-0000-0000-000000000015",
+    "Content": "useEffect",
+    "IsCorrect": true,
+    "QuestionId": "80000000-0000-0000-0000-000000000004"
+  },
+  {
+    "Id": "c0000000-0000-0000-0000-000000000016",
+    "Content": "useRef",
+    "IsCorrect": false,
+    "QuestionId": "80000000-0000-0000-0000-000000000004"
+  },
+  {
+    "Id": "c0000000-0000-0000-0000-000000000017",
+    "Content": "CSS Grid",
+    "IsCorrect": true,
+    "QuestionId": "80000000-0000-0000-0000-000000000005"
+  },
+  {
+    "Id": "c0000000-0000-0000-0000-000000000018",
+    "Content": "Flexbox",
+    "IsCorrect": false,
+    "QuestionId": "80000000-0000-0000-0000-000000000005"
+  },
+  {
+    "Id": "c0000000-0000-0000-0000-000000000019",
+    "Content": "Float",
+    "IsCorrect": false,
+    "QuestionId": "80000000-0000-0000-0000-000000000005"
+  },
+  {
+    "Id": "c0000000-0000-0000-0000-000000000020",
+    "Content": "Position Sticky",
+    "IsCorrect": false,
+    "QuestionId": "80000000-0000-0000-0000-000000000005"
+  },
+  {
+    "Id": "c0000000-0000-0000-0000-000000000021",
+    "Content": "Train LLM weights",
+    "IsCorrect": false,
+    "QuestionId": "80000000-0000-0000-0000-000000000006"
+  },
+  {
+    "Id": "c0000000-0000-0000-0000-000000000022",
+    "Content": "Store and search embeddings",
+    "IsCorrect": true,
+    "QuestionId": "80000000-0000-0000-0000-000000000006"
+  },
+  {
+    "Id": "c0000000-0000-0000-0000-000000000023",
+    "Content": "Tokenize raw HTML",
+    "IsCorrect": false,
+    "QuestionId": "80000000-0000-0000-0000-000000000006"
+  },
+  {
+    "Id": "c0000000-0000-0000-0000-000000000024",
+    "Content": "Compile Python bytecode",
+    "IsCorrect": false,
+    "QuestionId": "80000000-0000-0000-0000-000000000006"
+  },
+  {
+    "Id": "c0000000-0000-0000-0000-000000000025",
+    "Content": "R-squared",
+    "IsCorrect": false,
+    "QuestionId": "80000000-0000-0000-0000-000000000007"
+  },
+  {
+    "Id": "c0000000-0000-0000-0000-000000000026",
+    "Content": "Log Loss",
+    "IsCorrect": false,
+    "QuestionId": "80000000-0000-0000-0000-000000000007"
+  },
+  {
+    "Id": "c0000000-0000-0000-0000-000000000027",
+    "Content": "MSE",
+    "IsCorrect": false,
+    "QuestionId": "80000000-0000-0000-0000-000000000007"
+  },
+  {
+    "Id": "c0000000-0000-0000-0000-000000000028",
+    "Content": "F1-Score",
+    "IsCorrect": true,
+    "QuestionId": "80000000-0000-0000-0000-000000000007"
+  }
+]

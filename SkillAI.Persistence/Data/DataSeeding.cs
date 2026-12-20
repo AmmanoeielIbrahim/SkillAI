@@ -81,6 +81,7 @@ namespace SkillAI.Persistence.Data
             await SeedEntityIfEmptyAsync(_dbContext.UserAchievements, "user-achievements.json");
             await SeedEntityIfEmptyAsync(_dbContext.Assessments, "assessments.json");
             await SeedEntityIfEmptyAsync(_dbContext.Questions, "questions.json");
+            await SeedEntityIfEmptyAsync(_dbContext.Answers, "answers.json");
 
             await SeedRoadmapTasksAsync();
 

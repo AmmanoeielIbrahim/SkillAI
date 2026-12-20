@@ -11,6 +11,7 @@ namespace SkillAI.Persistence.Data
         }
 
         public DbSet<Achievement> Achievements { get; set; }
+        public DbSet<Answer> Answers { get; set; }
         public DbSet<Assessment> Assessments { get; set; }
         public DbSet<Career> Careers { get; set; }
         public DbSet<Notification> Notifications { get; set; }

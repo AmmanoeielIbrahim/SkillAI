@@ -4,15 +4,12 @@
     {
         public void Configure(EntityTypeBuilder<Question> builder)
         {
-            builder.Property(e => e.Body).HasMaxLength(500);
-            builder.Property(e => e.ChoiceA).HasMaxLength(100);
-            builder.Property(e => e.ChoiceB).HasMaxLength(100);
-            builder.Property(e => e.ChoiceC).HasMaxLength(100);
-            builder.Property(e => e.ChoiceD).HasMaxLength(100);
+            builder.Property(e => e.Content).HasMaxLength(500);
             builder.Property(e => e.ExplanationAnswer).HasMaxLength(500);
-            builder.Property(e => e.CorrectAnswer).HasConversion<string>().HasMaxLength(30);
+            builder.Property(e => e.CreatedAt).HasDefaultValueSql("SYSUTCDATETIME()");
             builder.HasOne(e => e.Skill).WithMany();
             builder.HasOne(e => e.Assessment).WithMany(e => e.Questions);
+            builder.HasMany(e => e.Answers).WithOne(e => e.Question).HasForeignKey(e => e.QuestionId);
         }
     }
 }
