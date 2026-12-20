@@ -12,7 +12,8 @@ using System.Text;
 namespace SkillAI.Services.Implementation
 {
     public class UserServices(UserManager<User> _userManager, IOptions<JWT> jwt, UserMappers _mappers,
-        IRefreshTokenRepo _refreshTokenRepo, IFileServices _fileServices, IOtpService _otpService) : IUserServices
+        IRefreshTokenRepo _refreshTokenRepo, IFileServices _fileServices, IOtpService _otpService,
+        IStudentServices _studentServices) : IUserServices
     {
         public async Task<ApiResponse<LoginResponse>> Login(LoginRequest request)
         {
@@ -24,6 +25,8 @@ namespace SkillAI.Services.Implementation
 
             if (!user.EmailConfirmed)
                 throw new UnauthenticationException("Account isn't Verified");
+
+            await _studentServices.UpdateStreak(user.Id);
 
             var Token = await CreateTokenAsync(user);
             string RefreshToken = await CreateRefreshToken();
@@ -47,7 +50,9 @@ namespace SkillAI.Services.Implementation
                 var errors = string.Join(", ", result.Errors.Select(e => e.Description));
                 throw new BadRequestException($"Failed to register {user.FirstName} : {errors}");
             }
+
             await _userManager.AddToRoleAsync(user, "User");
+            await _studentServices.IntialCreate(user.Id);
 
             await _otpService.SendOtp(user.Id, user.Email!);
             return ApiResponse<bool>.Success(true, "Sent your otp.");

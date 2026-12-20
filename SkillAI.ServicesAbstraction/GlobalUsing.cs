@@ -1,0 +1,1 @@
+﻿global using SkillAI.Shared.Dtos.Result;

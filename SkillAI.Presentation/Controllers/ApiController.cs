@@ -1,5 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using SkillAI.ServicesAbstraction.Exceptions;
+﻿using SkillAI.ServicesAbstraction.Exceptions;
 using System.Security.Claims;
 
 namespace SkillAI.Presentation.Controllers
