@@ -2,7 +2,7 @@
 
 namespace SkillAI.Shared.Validators.User
 {
-    internal class RefreshTokenRequestValidator : AbstractValidator<RefreshTokenRequest>
+    public class RefreshTokenRequestValidator : AbstractValidator<RefreshTokenRequest>
     {
         public RefreshTokenRequestValidator()
         {

@@ -10,6 +10,6 @@
         public string? Email { get; init; }
         public string PhoneNumber { get; init; } = string.Empty;
         public DateOnly BirthDate { get; init; }
-        public string? PhotoUrl { get; init; }
+        public string? AvatarUrl { get; set; }
     }
 }
