@@ -165,7 +165,7 @@ namespace SkillAI.Persistence.Data.Migrations
 
                     b.HasIndex("SkillsId");
 
-                    b.ToTable("RoadmapTaskSkill");
+                    b.ToTable("RoadmapTaskSkill", (string)null);
                 });
 
             modelBuilder.Entity("SkillAI.Core.Models.Achievement", b =>
@@ -185,7 +185,7 @@ namespace SkillAI.Persistence.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Achievements");
+                    b.ToTable("Achievements", (string)null);
                 });
 
             modelBuilder.Entity("SkillAI.Core.Models.Answer", b =>
@@ -209,7 +209,7 @@ namespace SkillAI.Persistence.Data.Migrations
 
                     b.HasIndex("QuestionId");
 
-                    b.ToTable("Answers");
+                    b.ToTable("Answers", (string)null);
                 });
 
             modelBuilder.Entity("SkillAI.Core.Models.Assessment", b =>
@@ -234,7 +234,7 @@ namespace SkillAI.Persistence.Data.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Assessments");
+                    b.ToTable("Assessments", (string)null);
                 });
 
             modelBuilder.Entity("SkillAI.Core.Models.AssessmentAnswer", b =>
@@ -261,7 +261,7 @@ namespace SkillAI.Persistence.Data.Migrations
                     b.HasIndex("AssessmentId", "QuestionId")
                         .IsUnique();
 
-                    b.ToTable("AssessmentAnswers");
+                    b.ToTable("AssessmentAnswers", (string)null);
                 });
 
             modelBuilder.Entity("SkillAI.Core.Models.AssessmentAttempt", b =>
@@ -286,7 +286,7 @@ namespace SkillAI.Persistence.Data.Migrations
                     b.HasIndex("UserId")
                         .IsUnique();
 
-                    b.ToTable("AssessmentAttempts");
+                    b.ToTable("AssessmentAttempts", (string)null);
                 });
 
             modelBuilder.Entity("SkillAI.Core.Models.Career", b =>
@@ -307,7 +307,7 @@ namespace SkillAI.Persistence.Data.Migrations
 
                     b.HasIndex("TrackId");
 
-                    b.ToTable("Careers");
+                    b.ToTable("Careers", (string)null);
                 });
 
             modelBuilder.Entity("SkillAI.Core.Models.CareerAssessmentAnswer", b =>
@@ -334,7 +334,7 @@ namespace SkillAI.Persistence.Data.Migrations
                     b.HasIndex("AssessmentAttemptId", "CareerQuestionId")
                         .IsUnique();
 
-                    b.ToTable("CareerAssessmentAnswers");
+                    b.ToTable("CareerAssessmentAnswers", (string)null);
                 });
 
             modelBuilder.Entity("SkillAI.Core.Models.CareerQuestion", b =>
@@ -358,7 +358,7 @@ namespace SkillAI.Persistence.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("CareerQuestions");
+                    b.ToTable("CareerQuestions", (string)null);
                 });
 
             modelBuilder.Entity("SkillAI.Core.Models.CareerSkill", b =>
@@ -378,7 +378,7 @@ namespace SkillAI.Persistence.Data.Migrations
 
                     b.HasIndex("SkillId");
 
-                    b.ToTable("CareerSkill");
+                    b.ToTable("CareerSkill", (string)null);
                 });
 
             modelBuilder.Entity("SkillAI.Core.Models.Notification", b =>
@@ -407,7 +407,7 @@ namespace SkillAI.Persistence.Data.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Notifications");
+                    b.ToTable("Notifications", (string)null);
                 });
 
             modelBuilder.Entity("SkillAI.Core.Models.OptionTrackWeight", b =>
@@ -425,7 +425,7 @@ namespace SkillAI.Persistence.Data.Migrations
 
                     b.HasIndex("TrackId");
 
-                    b.ToTable("OptionTrackWeights");
+                    b.ToTable("OptionTrackWeights", (string)null);
                 });
 
             modelBuilder.Entity("SkillAI.Core.Models.Profile", b =>
@@ -464,7 +464,7 @@ namespace SkillAI.Persistence.Data.Migrations
 
                     b.HasIndex("CareerId");
 
-                    b.ToTable("Profiles");
+                    b.ToTable("Profiles", (string)null);
                 });
 
             modelBuilder.Entity("SkillAI.Core.Models.Project", b =>
@@ -510,7 +510,7 @@ namespace SkillAI.Persistence.Data.Migrations
                     b.HasIndex("TaskId")
                         .IsUnique();
 
-                    b.ToTable("Projects");
+                    b.ToTable("Projects", (string)null);
                 });
 
             modelBuilder.Entity("SkillAI.Core.Models.Question", b =>
@@ -553,7 +553,7 @@ namespace SkillAI.Persistence.Data.Migrations
 
                     b.HasIndex("SkillId");
 
-                    b.ToTable("Questions");
+                    b.ToTable("Questions", (string)null);
                 });
 
             modelBuilder.Entity("SkillAI.Core.Models.QuestionOption", b =>
@@ -574,7 +574,7 @@ namespace SkillAI.Persistence.Data.Migrations
 
                     b.HasIndex("CareerQuestionId");
 
-                    b.ToTable("QuestionOptions");
+                    b.ToTable("QuestionOptions", (string)null);
                 });
 
             modelBuilder.Entity("SkillAI.Core.Models.RecommendedTrack", b =>
@@ -596,7 +596,7 @@ namespace SkillAI.Persistence.Data.Migrations
 
                     b.HasIndex("TrackId");
 
-                    b.ToTable("RecommendedTracks");
+                    b.ToTable("RecommendedTracks", (string)null);
                 });
 
             modelBuilder.Entity("SkillAI.Core.Models.RefreshToken", b =>
@@ -624,7 +624,7 @@ namespace SkillAI.Persistence.Data.Migrations
                     b.HasIndex("UserId")
                         .IsUnique();
 
-                    b.ToTable("RefreshTokens");
+                    b.ToTable("RefreshTokens", (string)null);
                 });
 
             modelBuilder.Entity("SkillAI.Core.Models.Resource", b =>
@@ -668,7 +668,7 @@ namespace SkillAI.Persistence.Data.Migrations
 
                     b.HasIndex("SkillId");
 
-                    b.ToTable("Resources");
+                    b.ToTable("Resources", (string)null);
                 });
 
             modelBuilder.Entity("SkillAI.Core.Models.RoadmapTask", b =>
@@ -700,7 +700,7 @@ namespace SkillAI.Persistence.Data.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Tasks");
+                    b.ToTable("Tasks", (string)null);
                 });
 
             modelBuilder.Entity("SkillAI.Core.Models.Skill", b =>
@@ -728,7 +728,7 @@ namespace SkillAI.Persistence.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Skills");
+                    b.ToTable("Skills", (string)null);
                 });
 
             modelBuilder.Entity("SkillAI.Core.Models.SkillDependency", b =>
@@ -743,7 +743,7 @@ namespace SkillAI.Persistence.Data.Migrations
 
                     b.HasIndex("PrerequisiteSkillId");
 
-                    b.ToTable("SkillDependencies");
+                    b.ToTable("SkillDependencies", (string)null);
                 });
 
             modelBuilder.Entity("SkillAI.Core.Models.Track", b =>
@@ -763,7 +763,7 @@ namespace SkillAI.Persistence.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Tracks");
+                    b.ToTable("Tracks", (string)null);
                 });
 
             modelBuilder.Entity("SkillAI.Core.Models.User", b =>
@@ -872,7 +872,7 @@ namespace SkillAI.Persistence.Data.Migrations
 
                     b.HasIndex("AchievementId");
 
-                    b.ToTable("UserAchievements");
+                    b.ToTable("UserAchievements", (string)null);
                 });
 
             modelBuilder.Entity("SkillAI.Core.Models.UserSkill", b =>
@@ -892,7 +892,7 @@ namespace SkillAI.Persistence.Data.Migrations
 
                     b.HasIndex("SkillId");
 
-                    b.ToTable("UserSkills");
+                    b.ToTable("UserSkills", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<System.Guid>", b =>
