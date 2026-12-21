@@ -322,7 +322,7 @@ namespace SkillAI.Persistence.Data.Migrations
                     b.Property<Guid>("CareerQuestionId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid>("QuestionOptionId")
+                    b.Property<Guid?>("QuestionOptionId")
                         .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
@@ -1049,8 +1049,7 @@ namespace SkillAI.Persistence.Data.Migrations
                     b.HasOne("SkillAI.Core.Models.QuestionOption", "QuestionOption")
                         .WithMany()
                         .HasForeignKey("QuestionOptionId")
-                        .OnDelete(DeleteBehavior.NoAction)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.NoAction);
 
                     b.Navigation("AssessmentAttempt");
 
@@ -1159,7 +1158,7 @@ namespace SkillAI.Persistence.Data.Migrations
             modelBuilder.Entity("SkillAI.Core.Models.QuestionOption", b =>
                 {
                     b.HasOne("SkillAI.Core.Models.CareerQuestion", "CareerQuestion")
-                        .WithMany("Options")
+                        .WithMany("Answers")
                         .HasForeignKey("CareerQuestionId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -1291,7 +1290,7 @@ namespace SkillAI.Persistence.Data.Migrations
 
             modelBuilder.Entity("SkillAI.Core.Models.CareerQuestion", b =>
                 {
-                    b.Navigation("Options");
+                    b.Navigation("Answers");
                 });
 
             modelBuilder.Entity("SkillAI.Core.Models.Profile", b =>
