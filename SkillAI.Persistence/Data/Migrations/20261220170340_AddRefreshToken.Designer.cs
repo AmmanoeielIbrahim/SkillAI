@@ -1162,7 +1162,7 @@ namespace SkillAI.Persistence.Data.Migrations
             modelBuilder.Entity("SkillAI.Core.Models.QuestionOption", b =>
                 {
                     b.HasOne("SkillAI.Core.Models.CareerQuestion", "CareerQuestion")
-                        .WithMany("Options")
+                        .WithMany("Answers")
                         .HasForeignKey("CareerQuestionId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -1294,7 +1294,7 @@ namespace SkillAI.Persistence.Data.Migrations
 
             modelBuilder.Entity("SkillAI.Core.Models.CareerQuestion", b =>
                 {
-                    b.Navigation("Options");
+                    b.Navigation("Answers");
                 });
 
             modelBuilder.Entity("SkillAI.Core.Models.Profile", b =>

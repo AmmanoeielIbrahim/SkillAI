@@ -12,8 +12,8 @@ namespace SkillAI.Core.Models
         public Guid CareerQuestionId { get; set; }
         public CareerQuestion CareerQuestion { get; set; } = default!;
 
-        public Guid QuestionOptionId { get; set; }
-        public QuestionOption QuestionOption { get; set; } = default!;
+        public Guid? QuestionOptionId { get; set; }
+        public QuestionOption? QuestionOption { get; set; } = default!;
 
         #endregion Relations
     }

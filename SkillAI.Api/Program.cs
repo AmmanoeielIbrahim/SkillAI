@@ -68,10 +68,12 @@ namespace SkillAI.Api
             builder.Services.AddScoped<IUserServices, UserServices>();
             builder.Services.AddScoped<IStudentServices, StudentServices>();
             builder.Services.AddScoped<IOtpService, OtpService>();
+            builder.Services.AddScoped<IFavoriteTrackService, FavoriteTrackService>();
             builder.Services.AddScoped<UserMappers>();
             builder.Services.AddScoped<ProfileMappers>();
             builder.Services.AddScoped<IRefreshTokenRepo, RefreshTokenRepo>();
             builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+            builder.Services.AddScoped<IFavoriteTrackRepo, FavoriteTrackRepo>();
             builder.Services.AddValidatorsFromAssemblyContaining<LoginRequestValidator>();
 
             #endregion services
