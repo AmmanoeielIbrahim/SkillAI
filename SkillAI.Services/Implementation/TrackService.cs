@@ -48,7 +48,7 @@ namespace SkillAI.Services.Implementation
 
             var track = await trackRepo.GetByIdAsync(new TrackSpecification(id));
             if (track is null)
-                throw new NotFoundException($"Track with id '{id}' was not found.");
+                throw new NotFoundException($"Track was not found.");
 
             if (track.Careers != null && track.Careers.Count > 0)
                 throw new ConflictException($"Cannot delete track '{track.Title}' because it has {track.Careers.Count} linked career(s).");
@@ -112,7 +112,7 @@ namespace SkillAI.Services.Implementation
             var trackRepo = _unitOfWork.GetGenericRepo<Track>();
             var track = await trackRepo.GetByIdAsync(new TrackSpecification(id));
             if (track is null)
-                throw new NotFoundException($"Track with id '{id}' was not found.");
+                throw new NotFoundException($"Track was not found.");
 
             if (track.Title.ToLower() != title.ToLower())
             {

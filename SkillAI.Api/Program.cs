@@ -68,6 +68,8 @@ namespace SkillAI.Api
             builder.Services.AddScoped<IUserServices, UserServices>();
             builder.Services.AddScoped<IStudentServices, StudentServices>();
             builder.Services.AddScoped<ITrackService, TrackService>();
+            builder.Services.AddScoped<ICareerService, CareerService>();
+            builder.Services.AddScoped<ISkillService, SkillService>();
             builder.Services.AddScoped<IOtpService, OtpService>();
             builder.Services.AddScoped<UserMappers>();
             builder.Services.AddScoped<ProfileMappers>();
