@@ -62,5 +62,20 @@ namespace SkillAI.Services.Implementation
             _unitOfWork.GetGenericRepo<Profile>().Update(profile);
             await _unitOfWork.SaveChangesAsync();
         }
+        public async Task<ApiResponse<bool>> AssignCareerAsync(Guid userId, Guid careerId)
+        {
+            var profile = await _unitOfWork.GetGenericRepo<Profile>()
+                .GetByIdAsync(new ProfileByUserIdSpecification(userId))
+                ?? throw new NotFoundException($"Profile was not found.");
+
+            var career = await _unitOfWork.GetGenericRepo<Career>()
+                .GetByIdAsync(new CareerByIdSpecification(careerId))
+                ?? throw new NotFoundException($"Career was not found.");
+
+            profile.CareerId = career.Id;
+            await _unitOfWork.SaveChangesAsync();
+
+            return ApiResponse<bool>.Success(true, "Career assigned successfully.");
+        }
     }
 }

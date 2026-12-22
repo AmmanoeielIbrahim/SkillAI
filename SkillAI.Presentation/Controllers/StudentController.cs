@@ -1,4 +1,5 @@
 ﻿using SkillAI.Shared.Dtos.Student;
+using System.Security.Claims;
 
 namespace SkillAI.Presentation.Controllers
 {
@@ -20,6 +21,18 @@ namespace SkillAI.Presentation.Controllers
         {
             var userId = GetCurrentUserId();
             var result = await _services.GetProfile(userId);
+            return Ok(result);
+        }
+
+        [Authorize]
+        [HttpPut("career/{careerId:guid}")]
+        public async Task<ActionResult<ApiResponse<bool>>> AssignCareer(Guid careerId)
+        {
+            var userIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (!Guid.TryParse(userIdClaim, out var userId))
+                return Unauthorized();
+
+            var result = await _services.AssignCareerAsync(userId, careerId);
             return Ok(result);
         }
     }

@@ -11,5 +11,7 @@ namespace SkillAI.ServicesAbstraction.Abstractions
         Task IntialCreate(Guid UserId);
 
         Task UpdateStreak(Guid UserId);
+
+        Task<ApiResponse<bool>> AssignCareerAsync(Guid userId, Guid careerId);
     }
 }

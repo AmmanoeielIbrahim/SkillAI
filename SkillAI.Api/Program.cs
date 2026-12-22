@@ -68,8 +68,10 @@ namespace SkillAI.Api
             builder.Services.AddScoped<IUserServices, UserServices>();
             builder.Services.AddScoped<IStudentServices, StudentServices>();
             builder.Services.AddScoped<ITrackService, TrackService>();
+            builder.Services.AddScoped<IResourceService, ResourceService>();
             builder.Services.AddScoped<ICareerService, CareerService>();
             builder.Services.AddScoped<ISkillService, SkillService>();
+            builder.Services.AddScoped<IMySkillService, MySkillService>();
             builder.Services.AddScoped<IOtpService, OtpService>();
             builder.Services.AddScoped<IFavoriteTrackService, FavoriteTrackService>();
             builder.Services.AddScoped<IQuestionFavoriteTrackService, QuestionFavoriteTrackService>();
@@ -114,3 +116,4 @@ namespace SkillAI.Api
         }
     }
 }
+
