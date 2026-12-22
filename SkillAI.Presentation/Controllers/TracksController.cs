@@ -5,16 +5,16 @@ using System.Text;
 
 namespace SkillAI.Presentation.Controllers
 {
-    //[Authorize(Roles = "Admin")]
     public class TracksController(ITrackService _services,
         IValidator<CreateTrackRequest> _createValidator , 
         IValidator<UpdateTrackRequest> _updateValidator) : ApiController
     {
+        [Authorize(Roles = "Admin")]
         [HttpGet]
         public async Task<ActionResult<ApiResponse<PagenatedResult<TrackResponse>>>> GetAllTracks(
-            [FromQuery] string? search,
-            [FromQuery] int? pageNumber = 1,
-            [FromQuery] int? pageSize = 10)
+             string? search,
+             int? pageNumber = 1,
+             int? pageSize = 10)
         {
             var result = await _services.GetAllTracksAsync(search, pageNumber, pageSize);
             return Ok(result);
