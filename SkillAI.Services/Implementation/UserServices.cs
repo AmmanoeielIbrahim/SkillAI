@@ -26,7 +26,10 @@ namespace SkillAI.Services.Implementation
             if (!user.EmailConfirmed)
                 throw new UnauthenticationException("Account isn't Verified");
 
-            await _studentServices.UpdateStreak(user.Id);
+            if (await _userManager.IsInRoleAsync(user, "User"))
+            {
+                await _studentServices.UpdateStreak(user.Id);
+            }
 
             var Token = await CreateTokenAsync(user);
             string RefreshToken = await CreateRefreshToken();
