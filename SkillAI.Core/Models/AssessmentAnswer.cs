@@ -12,8 +12,8 @@ namespace SkillAI.Core.Models
         public Guid QuestionId { get; set; }
         public Question Question { get; set; } = default!;
 
-        public Guid AnswerId { get; set; }
-        public Answer Answer { get; set; } = default!;
+        public Guid? AnswerId { get; set; }
+        public Answer? Answer { get; set; }
 
         #endregion Relations
     }
