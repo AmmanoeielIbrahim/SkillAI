@@ -74,6 +74,7 @@ namespace SkillAI.Api
             builder.Services.AddScoped<IMySkillService, MySkillService>();
             builder.Services.AddScoped<IOtpService, OtpService>();
             builder.Services.AddScoped<IFavoriteTrackService, FavoriteTrackService>();
+            builder.Services.AddScoped<IQuestionFavoriteTrackService, QuestionFavoriteTrackService>();
             builder.Services.AddScoped<UserMappers>();
             builder.Services.AddScoped<ProfileMappers>();
             builder.Services.AddScoped<IRefreshTokenRepo, RefreshTokenRepo>();
