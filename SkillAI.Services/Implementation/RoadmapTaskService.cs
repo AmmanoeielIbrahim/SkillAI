@@ -17,6 +17,11 @@ namespace SkillAI.Services.Implementation
             if (!profile.CareerId.HasValue || profile.Career is null)
                 throw new BadRequestException("Please select a career first.");
 
+            var activeTaskSpec = new ActiveRoadmapTaskByUserIdSpecification(userId);
+            var existingActiveTask = await _unitOfWork.GetGenericRepo<RoadmapTask>().GetByIdAsync(activeTaskSpec);
+            if (existingActiveTask is not null)
+                throw new BadRequestException("You already have an active roadmap task.");
+
             var careerSkillsSpec = new CareerSkillsByCareerIdSpecification(profile.CareerId.Value);
             var careerSkills = await _unitOfWork.GetGenericRepo<CareerSkill>().GetAllAsync(careerSkillsSpec);
 

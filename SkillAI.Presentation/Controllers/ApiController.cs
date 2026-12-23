@@ -12,7 +12,7 @@ namespace SkillAI.Presentation.Controllers
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
             if (!Guid.TryParse(userId, out Guid id))
-                throw new UnauthorizedAccessException();
+                throw new UnauthenticationException("Unauthorized.");
 
             return id;
         }

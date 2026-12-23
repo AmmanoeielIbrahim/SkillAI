@@ -4,6 +4,6 @@
     {
         Task SendOtp(Guid userId, string email);
 
-        Task<bool> VerifyOtp(Guid userId, string otp);
+        Task<bool> VerifyOtp(Guid userId, string otp, bool confirmEmail = false);
     }
 }

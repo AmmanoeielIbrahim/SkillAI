@@ -21,7 +21,7 @@ namespace SkillAI.Services.Implementation
             var profile = new Profile
             {
                 DailyMinutes = 60,
-                LastLogin = DateOnly.FromDateTime(DateTime.Today),
+                LastLogin = DateOnly.FromDateTime(DateTime.UtcNow),
                 StreakCount = 1,
                 MaxStreak = 1,
                 Level = UserLevel.None,
@@ -50,14 +50,15 @@ namespace SkillAI.Services.Implementation
             var profile = await _unitOfWork.GetGenericRepo<Profile>().GetByIdAsync(userId) ??
                 throw new NotFoundException("Not Found this profile.");
 
-            var today = DateOnly.FromDateTime(DateTime.Today);
+            var today = DateOnly.FromDateTime(DateTime.UtcNow);
             if (profile.LastLogin == today) return;
 
             if (profile.LastLogin == today.AddDays(-1))
-            {
                 profile.StreakCount++;
-                profile.MaxStreak = Math.Max(profile.MaxStreak, profile.StreakCount);
-            }
+            else
+                profile.StreakCount = 1;
+
+            profile.MaxStreak = Math.Max(profile.MaxStreak, profile.StreakCount);
             profile.LastLogin = today;
             _unitOfWork.GetGenericRepo<Profile>().Update(profile);
             await _unitOfWork.SaveChangesAsync();

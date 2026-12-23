@@ -44,6 +44,9 @@ namespace SkillAI.Services.Implementation
             var project = await _unitOfWork.GetGenericRepo<Project>().GetByIdAsync(projectSpec)
                 ?? throw new NotFoundException("Not found project.");
 
+            if (project.SubmittedAt.HasValue)
+                throw new BadRequestException("Project has already been submitted.");
+
             var taskSpec = new RoadmapTaskByIdAndUserIdSpecification(project.TaskId, userId);
             var task = await _unitOfWork.GetGenericRepo<RoadmapTask>().GetByIdAsync(taskSpec)
                 ?? throw new NotFoundException("Not found roadmap task.");
