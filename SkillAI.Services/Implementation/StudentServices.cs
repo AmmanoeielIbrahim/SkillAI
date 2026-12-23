@@ -4,7 +4,10 @@ using SkillAI.Shared.Enums;
 
 namespace SkillAI.Services.Implementation
 {
-    public class StudentServices(IUnitOfWork _unitOfWork, ProfileMappers _mappers) : IStudentServices
+    public class StudentServices(
+        IUnitOfWork _unitOfWork,
+        ProfileMappers _mappers,
+        IPointSettingService _pointSettingService) : IStudentServices
     {
         public async Task<ApiResponse<StudentResponse>> GetProfile(Guid userId)
         {
@@ -53,12 +56,24 @@ namespace SkillAI.Services.Implementation
             var today = DateOnly.FromDateTime(DateTime.UtcNow);
             if (profile.LastLogin == today) return;
 
-            if (profile.LastLogin == today.AddDays(-1))
-                profile.StreakCount++;
-            else
-                profile.StreakCount = 1;
+            var rules = await _pointSettingService.GetActiveRulesMapAsync();
+            var xpEarned = PointSettingService.GetRulePointsInt(rules, PointRuleKey.DailyLogin);
 
-            profile.MaxStreak = Math.Max(profile.MaxStreak, profile.StreakCount);
+            if (profile.LastLogin == today.AddDays(-1))
+            {
+                profile.StreakCount++;
+                if (profile.StreakCount > profile.MaxStreak)
+                {
+                    profile.MaxStreak = profile.StreakCount;
+                    xpEarned += PointSettingService.GetRulePointsInt(rules, PointRuleKey.CompleteStreak);
+                }
+            }
+            else
+            {
+                profile.StreakCount = 1;
+            }
+
+            profile.XP += xpEarned;
             profile.LastLogin = today;
             _unitOfWork.GetGenericRepo<Profile>().Update(profile);
             await _unitOfWork.SaveChangesAsync();

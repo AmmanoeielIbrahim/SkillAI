@@ -5,7 +5,10 @@ using SkillAI.Shared.Enums;
 
 namespace SkillAI.Services.Implementation
 {
-    public class ProjectService(IUnitOfWork _unitOfWork, IAiDeveloperService _aiDeveloperService) : IProjectService
+    public class ProjectService(
+        IUnitOfWork _unitOfWork,
+        IAiDeveloperService _aiDeveloperService,
+        IPointSettingService _pointSettingService) : IProjectService
     {
         public async Task<ApiResponse<ProjectResponse>> Get(Guid userId, Guid projectId)
         {
@@ -83,6 +86,11 @@ namespace SkillAI.Services.Implementation
             project.CodeQuality = aiResponse.CodeQuality;
             project.AiComments = aiResponse.AiComments;
 
+            var rules = await _pointSettingService.GetActiveRulesMapAsync();
+            var projectPerPercent = PointSettingService.GetRulePointsDecimal(rules, PointRuleKey.ProjectCodeQualityPerPercent);
+            var projectXp = (int)Math.Round(aiResponse.CodeQuality * projectPerPercent);
+            var skillsXp = 0;
+
             var completedSkillIds = aiResponse.SkillIds.Distinct().ToList();
             if (completedSkillIds.Count > 0)
             {
@@ -92,33 +100,41 @@ namespace SkillAI.Services.Implementation
                     .ToDictionary(us => us.SkillId);
 
                 var validSkillsSpec = new SkillsByIdsSpecification(completedSkillIds);
-                var validSkillIds = (await _unitOfWork.GetGenericRepo<Skill>().GetAllAsync(validSkillsSpec))
-                    .Select(s => s.Id)
-                    .ToList();
+                var validSkills = (await _unitOfWork.GetGenericRepo<Skill>().GetAllAsync(validSkillsSpec)).ToList();
 
                 List<UserSkill> newUserSkills = [];
-                foreach (var skillId in validSkillIds)
+                foreach (var skill in validSkills)
                 {
-                    if (existingUserSkills.TryGetValue(skillId, out var existing))
+                    if (existingUserSkills.TryGetValue(skill.Id, out var existing))
                     {
-                        existing.Status = SkillStatus.Completed;
+                        if (existing.Status != SkillStatus.Completed)
+                        {
+                            existing.Status = SkillStatus.Completed;
+                            var ruleKey = PointSettingService.GetSkillRuleKey(skill.Difficulty);
+                            skillsXp += PointSettingService.GetRulePointsInt(rules, ruleKey);
+                        }
                     }
                     else
                     {
                         newUserSkills.Add(new UserSkill
                         {
                             UserId = userId,
-                            SkillId = skillId,
+                            SkillId = skill.Id,
                             Status = SkillStatus.Completed
                         });
+                        var ruleKey = PointSettingService.GetSkillRuleKey(skill.Difficulty);
+                        skillsXp += PointSettingService.GetRulePointsInt(rules, ruleKey);
                     }
                 }
 
                 if (newUserSkills.Count > 0)
                     await userSkillRepo.AddRangeAsync(newUserSkills);
 
-                completedSkillIds = validSkillIds;
+                completedSkillIds = validSkills.Select(s => s.Id).ToList();
             }
+
+            var xpEarned = projectXp + skillsXp;
+            profile.XP += xpEarned;
 
             await _unitOfWork.SaveChangesAsync();
 
@@ -129,6 +145,8 @@ namespace SkillAI.Services.Implementation
                 SubmittedAt = submittedAt,
                 CodeQuality = aiResponse.CodeQuality,
                 AiComments = aiResponse.AiComments,
+                XpEarned = xpEarned,
+                TotalXp = profile.XP,
                 CompletedSkillIds = completedSkillIds
             };
 

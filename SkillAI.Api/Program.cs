@@ -33,7 +33,6 @@ namespace SkillAI.Api
             {
                 options.EnableForHttps = true;
             });
-            builder.Services.AddHostedService<RefreshTokenCleanupService>();
             builder.Services.AddDbContext<ApplicationDbContext>(e =>
                 e.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
             builder.Services.AddIdentity<User, IdentityRole<Guid>>(options =>
@@ -85,6 +84,7 @@ namespace SkillAI.Api
             builder.Services.AddScoped<IQuestionCareerAssessmentService, QuestionCareerAssessmentService>();
             builder.Services.AddScoped<IRoadmapTaskService, RoadmapTaskService>();
             builder.Services.AddScoped<IProjectService, ProjectService>();
+            builder.Services.AddScoped<IPointSettingService, PointSettingService>();
             builder.Services.AddHttpClient<IAiDeveloperService, AiDeveloperService>((sp, client) =>
             {
                 var settings = builder.Configuration.GetSection("AiDeveloper").Get<AiDeveloperSettings>() ?? new();
@@ -135,4 +135,3 @@ namespace SkillAI.Api
         }
     }
 }
-

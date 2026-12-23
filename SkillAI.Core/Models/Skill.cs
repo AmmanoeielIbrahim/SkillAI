@@ -12,7 +12,6 @@ namespace SkillAI.Core.Models
 
         #region Relations
 
-        public ICollection<SkillDependency> Dependencies { get; set; } = [];
         public ICollection<Resource> Resources { get; set; } = [];
 
         #endregion Relations

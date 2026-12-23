@@ -14,7 +14,6 @@ namespace SkillAI.Core.Models
         #region Relations
 
         public Profile? UserProfile { get; set; }
-        public ICollection<Notification> Notifications { get; set; } = [];
 
         #endregion Relations
     }

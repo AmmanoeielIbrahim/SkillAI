@@ -1,13 +1,12 @@
 ﻿using SkillAI.Services.Specifications;
 using SkillAI.Shared.Dtos.Skills;
 using SkillAI.Shared.Enums;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace SkillAI.Services.Implementation
 {
-    public class MySkillService(IUnitOfWork _unitOfWork) : IMySkillService
+    public class MySkillService(
+        IUnitOfWork _unitOfWork,
+        IPointSettingService _pointSettingService) : IMySkillService
     {
         public Task<ApiResponse<List<MySkillItemResponse>>> GetCompletedSkillsAsync(Guid userId)
             => GetSkillsByStatusAsync(userId, SkillStatus.Completed);
@@ -34,6 +33,7 @@ namespace SkillAI.Services.Implementation
 
             return ApiResponse<List<MySkillItemResponse>>.Success(data);
         }
+
         public async Task<ApiResponse<MySkillsXpResponse>> AddSkillsAsync(Guid userId, AddMySkillsRequest request)
         {
             var profile = await _unitOfWork.GetGenericRepo<Profile>()
@@ -62,12 +62,15 @@ namespace SkillAI.Services.Implementation
                 throw new ConflictException($"Skill(s) already added: {string.Join(", ", duplicateNames)}.");
             }
 
+            var rules = await _pointSettingService.GetActiveRulesMapAsync();
             var xpDelta = 0;
             var addedDtos = new List<MySkillItemResponse>();
 
             foreach (var item in request.Skills)
             {
                 var skill = skillsById[item.SkillId];
+                var skillPoints = PointSettingService.GetRulePointsInt(
+                    rules, PointSettingService.GetSkillRuleKey(skill.Difficulty));
 
                 await userSkillRepo.AddAsync(new UserSkill
                 {
@@ -77,14 +80,14 @@ namespace SkillAI.Services.Implementation
                 });
 
                 if (item.Status == SkillStatus.Completed)
-                    xpDelta += skill.GainPoints;
+                    xpDelta += skillPoints;
 
                 addedDtos.Add(new MySkillItemResponse
                 {
                     SkillId = skill.Id,
                     Name = skill.Name,
                     Description = skill.Description,
-                    GainPoints = skill.GainPoints,
+                    GainPoints = skillPoints,
                     Difficulty = skill.Difficulty,
                     Status = item.Status
                 });
@@ -116,13 +119,17 @@ namespace SkillAI.Services.Implementation
             if (userSkill is null)
                 throw new NotFoundException($"Skill is not in your skills.");
 
+            var rules = await _pointSettingService.GetActiveRulesMapAsync();
+            var skillPoints = PointSettingService.GetRulePointsInt(
+                rules, PointSettingService.GetSkillRuleKey(userSkill.Skill.Difficulty));
+
             var xpDelta = 0;
             if (userSkill.Status != request.Status)
             {
                 if (request.Status == SkillStatus.Completed)
-                    xpDelta = userSkill.Skill.GainPoints;
+                    xpDelta = skillPoints;
                 else if (userSkill.Status == SkillStatus.Completed)
-                    xpDelta = -userSkill.Skill.GainPoints;
+                    xpDelta = -skillPoints;
 
                 userSkill.Status = request.Status;
                 profile.XP = Math.Max(0, profile.XP + xpDelta);
@@ -134,7 +141,7 @@ namespace SkillAI.Services.Implementation
                 SkillId = userSkill.SkillId,
                 Name = userSkill.Skill?.Name ?? string.Empty,
                 Description = userSkill.Skill?.Description,
-                GainPoints = userSkill.Skill?.GainPoints ?? 0,
+                GainPoints = skillPoints,
                 Difficulty = userSkill.Skill?.Difficulty ?? default,
                 Status = userSkill.Status
             };
@@ -159,14 +166,18 @@ namespace SkillAI.Services.Implementation
             if (userSkill is null)
                 throw new NotFoundException($"Skill is not in your skills.");
 
-            var xpDelta = userSkill.Status == SkillStatus.Completed ? -userSkill.Skill.GainPoints : 0;
+            var rules = await _pointSettingService.GetActiveRulesMapAsync();
+            var skillPoints = PointSettingService.GetRulePointsInt(
+                rules, PointSettingService.GetSkillRuleKey(userSkill.Skill.Difficulty));
+
+            var xpDelta = userSkill.Status == SkillStatus.Completed ? -skillPoints : 0;
 
             var removedDto = new MySkillItemResponse
             {
                 SkillId = userSkill.SkillId,
                 Name = userSkill.Skill?.Name ?? string.Empty,
                 Description = userSkill.Skill?.Description,
-                GainPoints = userSkill.Skill?.GainPoints ?? 0,
+                GainPoints = skillPoints,
                 Difficulty = userSkill.Skill?.Difficulty ?? default,
                 Status = userSkill.Status
             };
@@ -182,6 +193,5 @@ namespace SkillAI.Services.Implementation
                 TotalXp = profile.XP
             });
         }
-
     }
 }

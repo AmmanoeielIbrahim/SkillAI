@@ -24,6 +24,7 @@ namespace SkillAI.Persistence.Data
 
             await SeedingRoles();
             await SeedingAdmin();
+            await SeedEntityIfEmptyAsync(_dbContext.PointSettings, "point-settings.json");
 
             if (isDevelopment)
                 await SeedingDevelopmentDataAsync();
@@ -69,7 +70,6 @@ namespace SkillAI.Persistence.Data
             await SeedEntityIfEmptyAsync(_dbContext.Tracks, "tracks.json");
             await SeedEntityIfEmptyAsync(_dbContext.Careers, "careers.json");
             await SeedEntityIfEmptyAsync(_dbContext.Skills, "skills.json");
-            await SeedEntityIfEmptyAsync(_dbContext.SkillDependencies, "skill-dependencies.json");
             await SeedEntityIfEmptyAsync(_dbContext.Set<CareerSkill>(), "career-skills.json");
             await SeedEntityIfEmptyAsync(_dbContext.Resources, "resources.json");
             await SeedEntityIfEmptyAsync(_dbContext.Achievements, "achievements.json");
@@ -89,7 +89,6 @@ namespace SkillAI.Persistence.Data
             await SeedRoadmapTasksAsync();
 
             await SeedEntityIfEmptyAsync(_dbContext.Projects, "projects.json");
-            await SeedEntityIfEmptyAsync(_dbContext.Notifications, "notifications.json");
         }
 
         private async Task SeedEntityIfEmptyAsync<TEntity>(DbSet<TEntity> dbSet, string fileName)

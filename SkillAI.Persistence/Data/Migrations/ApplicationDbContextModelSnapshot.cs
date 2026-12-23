@@ -384,35 +384,6 @@ namespace SkillAI.Persistence.Data.Migrations
                     b.ToTable("CareerSkill");
                 });
 
-            modelBuilder.Entity("SkillAI.Core.Models.Notification", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("datetime2")
-                        .HasDefaultValueSql("SYSUTCDATETIME()");
-
-                    b.Property<string>("Message")
-                        .IsRequired()
-                        .HasMaxLength(300)
-                        .HasColumnType("nvarchar(300)");
-
-                    b.Property<DateTime?>("ReadAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<Guid>("UserId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("UserId");
-
-                    b.ToTable("Notifications");
-                });
-
             modelBuilder.Entity("SkillAI.Core.Models.OptionTrackWeight", b =>
                 {
                     b.Property<Guid>("QuestionOptionId")
@@ -429,6 +400,48 @@ namespace SkillAI.Persistence.Data.Migrations
                     b.HasIndex("TrackId");
 
                     b.ToTable("OptionTrackWeights");
+                });
+
+            modelBuilder.Entity("SkillAI.Core.Models.PointSetting", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<string>("Key")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("nvarchar(60)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<decimal>("Points")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("SYSUTCDATETIME()");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Key")
+                        .IsUnique();
+
+                    b.ToTable("PointSettings");
                 });
 
             modelBuilder.Entity("SkillAI.Core.Models.Profile", b =>
@@ -727,21 +740,6 @@ namespace SkillAI.Persistence.Data.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Skills");
-                });
-
-            modelBuilder.Entity("SkillAI.Core.Models.SkillDependency", b =>
-                {
-                    b.Property<Guid>("SkillId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid>("PrerequisiteSkillId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.HasKey("SkillId", "PrerequisiteSkillId");
-
-                    b.HasIndex("PrerequisiteSkillId");
-
-                    b.ToTable("SkillDependencies");
                 });
 
             modelBuilder.Entity("SkillAI.Core.Models.Track", b =>
@@ -1074,17 +1072,6 @@ namespace SkillAI.Persistence.Data.Migrations
                     b.Navigation("Skill");
                 });
 
-            modelBuilder.Entity("SkillAI.Core.Models.Notification", b =>
-                {
-                    b.HasOne("SkillAI.Core.Models.User", "User")
-                        .WithMany("Notifications")
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("User");
-                });
-
             modelBuilder.Entity("SkillAI.Core.Models.OptionTrackWeight", b =>
                 {
                     b.HasOne("SkillAI.Core.Models.QuestionOption", "QuestionOption")
@@ -1205,21 +1192,6 @@ namespace SkillAI.Persistence.Data.Migrations
                     b.Navigation("UserProfile");
                 });
 
-            modelBuilder.Entity("SkillAI.Core.Models.SkillDependency", b =>
-                {
-                    b.HasOne("SkillAI.Core.Models.Skill", null)
-                        .WithMany()
-                        .HasForeignKey("PrerequisiteSkillId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.HasOne("SkillAI.Core.Models.Skill", null)
-                        .WithMany("Dependencies")
-                        .HasForeignKey("SkillId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-                });
-
             modelBuilder.Entity("SkillAI.Core.Models.UserAchievement", b =>
                 {
                     b.HasOne("SkillAI.Core.Models.Achievement", "Achievement")
@@ -1305,8 +1277,6 @@ namespace SkillAI.Persistence.Data.Migrations
 
             modelBuilder.Entity("SkillAI.Core.Models.Skill", b =>
                 {
-                    b.Navigation("Dependencies");
-
                     b.Navigation("Resources");
                 });
 
@@ -1317,8 +1287,6 @@ namespace SkillAI.Persistence.Data.Migrations
 
             modelBuilder.Entity("SkillAI.Core.Models.User", b =>
                 {
-                    b.Navigation("Notifications");
-
                     b.Navigation("UserProfile");
                 });
 #pragma warning restore 612, 618

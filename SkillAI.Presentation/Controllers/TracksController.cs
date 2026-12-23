@@ -9,9 +9,7 @@ namespace SkillAI.Presentation.Controllers
         [Authorize(Roles = "Admin")]
         [HttpGet]
         public async Task<ActionResult<ApiResponse<PagenatedResult<TrackResponse>>>> GetAllTracks(
-             string? search,
-             int? pageNumber = 1,
-             int? pageSize = 10)
+             string? search, int? pageNumber = 1, int? pageSize = 10)
         {
             var result = await _services.GetAllTracksAsync(search, pageNumber, pageSize);
             return Ok(result);
@@ -32,7 +30,7 @@ namespace SkillAI.Presentation.Controllers
             return CreatedAtAction(nameof(GetTrackById), new { id = result.Data?.Id }, result);
         }
 
-        [HttpPut("update/{id}")]
+        [HttpPut("update/{id:guid}")]
         public async Task<ActionResult<ApiResponse<TrackResponse>>> UpdateTrack(Guid id, UpdateTrackRequest request)
         {
             CheckValidator(_updateValidator, request);
@@ -40,7 +38,7 @@ namespace SkillAI.Presentation.Controllers
             return Ok(result);
         }
 
-        [HttpDelete("delete/{id}")]
+        [HttpDelete("delete/{id:guid}")]
         public async Task<ActionResult<ApiResponse<bool>>> DeleteTrack(Guid id)
         {
             var result = await _services.DeleteTrackAsync(id);

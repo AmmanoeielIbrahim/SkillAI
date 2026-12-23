@@ -1,9 +1,6 @@
 ﻿using SkillAI.Core.Abstractions.Specifications;
 using SkillAI.Shared.Enums;
-using System;
-using System.Collections.Generic;
 using System.Linq.Expressions;
-using System.Text;
 
 namespace SkillAI.Services.Specifications
 {
@@ -15,6 +12,7 @@ namespace SkillAI.Services.Specifications
             AddIncluding(us => us.Skill);
             AddOrder(us => us.Skill.Name);
         }
+
         public UserSkillSpecification(Guid userId, Guid skillId)
             : base(us => us.UserId == userId && us.SkillId == skillId)
         {

@@ -4,7 +4,10 @@ using SkillAI.Shared.Enums;
 
 namespace SkillAI.Services.Implementation
 {
-    public class CareerAssessmentService(IUnitOfWork _unitOfWork, ICareerAssessmentRepo _careerAssessmentRepo)
+    public class CareerAssessmentService(
+        IUnitOfWork _unitOfWork,
+        ICareerAssessmentRepo _careerAssessmentRepo,
+        IPointSettingService _pointSettingService)
         : ICareerAssessmentService
     {
         private const int DefaultQuestionsCount = 15;
@@ -172,7 +175,23 @@ namespace SkillAI.Services.Implementation
             var profile = await _unitOfWork.GetGenericRepo<Profile>().GetByIdAsync(userId)
                 ?? throw new NotFoundException("User profile not found.");
 
+            var previousLevel = profile.Level;
             profile.Level = level;
+
+            var rules = await _pointSettingService.GetActiveRulesMapAsync();
+            var scorePerPercent = PointSettingService.GetRulePointsDecimal(rules, PointRuleKey.AssessmentScorePerPercent);
+            var assessmentXp = (int)Math.Round(percentage * scorePerPercent);
+
+            var levelXp = 0;
+            if (level != previousLevel)
+            {
+                var levelRuleKey = PointSettingService.GetLevelRuleKey(level);
+                if (levelRuleKey.HasValue)
+                    levelXp = PointSettingService.GetRulePointsInt(rules, levelRuleKey.Value);
+            }
+
+            var xpEarned = assessmentXp + levelXp;
+            profile.XP += xpEarned;
 
             await _unitOfWork.SaveChangesAsync();
 
@@ -182,6 +201,8 @@ namespace SkillAI.Services.Implementation
                 MyScore = myScore,
                 Percentage = percentage,
                 Level = level,
+                XpEarned = xpEarned,
+                TotalXp = profile.XP,
                 FinishedAt = assessment.FinishedAt.Value
             };
 

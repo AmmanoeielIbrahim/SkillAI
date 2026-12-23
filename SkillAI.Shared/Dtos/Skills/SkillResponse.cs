@@ -9,7 +9,6 @@ namespace SkillAI.Shared.Dtos.Skills
         public string? Description { get; init; }
         public int GainPoints { get; init; }
         public Difficulty Difficulty { get; init; }
-        public int DependenciesCount { get; init; }
         public int ResourcesCount { get; init; }
     }
 }

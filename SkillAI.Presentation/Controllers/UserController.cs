@@ -17,7 +17,7 @@ namespace SkillAI.Presentation.Controllers
         }
 
         [HttpPost("Logout")]
-        public async Task<ActionResult<ApiResponse<LoginResponse>>> Logout(RefreshTokenRequest request)
+        public async Task<ActionResult<ApiResponse<bool>>> Logout(RefreshTokenRequest request)
         {
             CheckValidator(_validatorRefresh, request);
             var result = await _userServices.Logout(request);
