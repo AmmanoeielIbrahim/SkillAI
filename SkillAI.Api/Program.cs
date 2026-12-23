@@ -42,6 +42,7 @@ namespace SkillAI.Api
             builder.Services.Configure<JWT>(builder.Configuration.GetSection("JWT"));
             builder.Services.Configure<ResendMailing>(builder.Configuration.GetSection("Resend"));
             builder.Services.Configure<Admin>(builder.Configuration.GetSection("Admin"));
+            builder.Services.Configure<AiDeveloperSettings>(builder.Configuration.GetSection("AiDeveloper"));
             builder.Services.AddAuthentication(options =>
             {
                 options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
@@ -77,6 +78,15 @@ namespace SkillAI.Api
             builder.Services.AddScoped<ICareerAssessmentService, CareerAssessmentService>();
             builder.Services.AddScoped<IQuestionFavoriteTrackService, QuestionFavoriteTrackService>();
             builder.Services.AddScoped<IQuestionCareerAssessmentService, QuestionCareerAssessmentService>();
+            builder.Services.AddScoped<IRoadmapTaskService, RoadmapTaskService>();
+            builder.Services.AddScoped<IProjectService, ProjectService>();
+            builder.Services.AddHttpClient<IAiDeveloperService, AiDeveloperService>((sp, client) =>
+            {
+                var settings = builder.Configuration.GetSection("AiDeveloper").Get<AiDeveloperSettings>() ?? new();
+                if (!string.IsNullOrWhiteSpace(settings.BaseUrl))
+                    client.BaseAddress = new Uri(settings.BaseUrl);
+                client.Timeout = TimeSpan.FromSeconds(settings.TimeoutInSeconds > 0 ? settings.TimeoutInSeconds : 60);
+            });
             builder.Services.AddScoped<UserMappers>();
             builder.Services.AddScoped<ProfileMappers>();
             builder.Services.AddScoped<IRefreshTokenRepo, RefreshTokenRepo>();
