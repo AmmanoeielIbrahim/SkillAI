@@ -13,5 +13,7 @@ namespace SkillAI.ServicesAbstraction.Abstractions
         Task<ApiResponse<PagenatedResult<QuestionCareerAssessmentResponse>>> GetAll(FiltersQuestionCareerAssessmentRequest request);
 
         Task<ApiResponse<QuestionCareerAssessmentResponse>> Get(Guid questionId);
+
+        Task<ApiResponse<GenerateQuestionsResultResponse>> GenerateByAi(GenerateAssessmentQuestionsRequest request);
     }
 }

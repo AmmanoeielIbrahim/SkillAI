@@ -27,13 +27,11 @@ namespace SkillAI.Presentation.Controllers
         }
 
         [HttpPost("Submit")]
-        public async Task<ActionResult<ApiResponse<ProjectSubmitResponse>>> Submit(
-            SubmitProjectRequest request,
-            CancellationToken cancellationToken)
+        public async Task<ActionResult<ApiResponse<ProjectSubmitResponse>>> Submit(SubmitProjectRequest request)
         {
             CheckValidator(_validatorSubmit, request);
             var userId = GetCurrentUserId();
-            var result = await _service.Submit(userId, request, cancellationToken);
+            var result = await _service.Submit(userId, request);
             return Ok(result);
         }
     }

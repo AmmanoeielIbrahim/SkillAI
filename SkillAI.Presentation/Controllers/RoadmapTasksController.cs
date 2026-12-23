@@ -8,10 +8,10 @@ namespace SkillAI.Presentation.Controllers
         IValidator<RoadmapTaskFilterRequest> _validatorFilters) : ApiController
     {
         [HttpPost]
-        public async Task<ActionResult<ApiResponse<RoadmapTaskResponse>>> Create(CancellationToken cancellationToken)
+        public async Task<ActionResult<ApiResponse<RoadmapTaskResponse>>> Create()
         {
             var userId = GetCurrentUserId();
-            var result = await _service.Create(userId, cancellationToken);
+            var result = await _service.Create(userId);
             return Ok(result);
         }
 

@@ -7,13 +7,23 @@ namespace SkillAI.Presentation.Controllers
         IQuestionFavoriteTrackService _service,
         IValidator<CreateQuestionFavoriteTrackRequest> _validatorCreate,
         IValidator<UpdateQuestionFavoriteTrackRequest> _validatorUpdate,
-        IValidator<FiltersQuestionFavoriteTrackRequest> _validatorFilters) : ApiController
+        IValidator<FiltersQuestionFavoriteTrackRequest> _validatorFilters,
+        IValidator<GenerateTrackQuestionsRequest> _validatorGenerate) : ApiController
     {
         [HttpPost]
         public async Task<ActionResult<ApiResponse<bool>>> Add(CreateQuestionFavoriteTrackRequest request)
         {
             CheckValidator(_validatorCreate, request);
             var result = await _service.Add(request);
+            return Ok(result);
+        }
+
+        [HttpPost("Generate")]
+        public async Task<ActionResult<ApiResponse<GenerateTrackQuestionsResultResponse>>> Generate(
+            GenerateTrackQuestionsRequest request)
+        {
+            CheckValidator(_validatorGenerate, request);
+            var result = await _service.GenerateByAi(request);
             return Ok(result);
         }
 
