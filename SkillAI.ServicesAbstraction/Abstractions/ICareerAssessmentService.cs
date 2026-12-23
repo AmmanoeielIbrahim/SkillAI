@@ -1,5 +1,4 @@
 using SkillAI.Shared.Dtos.CareerAssessment;
-using SkillAI.Shared.Dtos.Result;
 
 namespace SkillAI.ServicesAbstraction.Abstractions
 {

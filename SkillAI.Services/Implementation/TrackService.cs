@@ -1,9 +1,6 @@
 ﻿using SkillAI.Core.Abstractions.Specifications;
 using SkillAI.Services.Specifications;
 using SkillAI.Shared.Dtos.Tracks;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace SkillAI.Services.Implementation
 {
@@ -136,6 +133,5 @@ namespace SkillAI.Services.Implementation
 
             return ApiResponse<TrackResponse>.Success(dto);
         }
-
     }
 }

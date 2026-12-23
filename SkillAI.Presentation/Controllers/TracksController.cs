@@ -1,12 +1,9 @@
 ﻿using SkillAI.Shared.Dtos.Tracks;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace SkillAI.Presentation.Controllers
 {
     public class TracksController(ITrackService _services,
-        IValidator<CreateTrackRequest> _createValidator , 
+        IValidator<CreateTrackRequest> _createValidator,
         IValidator<UpdateTrackRequest> _updateValidator) : ApiController
     {
         [Authorize(Roles = "Admin")]
@@ -49,6 +46,5 @@ namespace SkillAI.Presentation.Controllers
             var result = await _services.DeleteTrackAsync(id);
             return Ok(result);
         }
-
     }
 }

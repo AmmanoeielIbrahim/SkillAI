@@ -1,9 +1,6 @@
 ﻿using SkillAI.Core.Abstractions.Specifications;
 using SkillAI.Services.Specifications;
 using SkillAI.Shared.Dtos.Careers;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace SkillAI.Services.Implementation
 {

@@ -1,7 +1,4 @@
 ﻿using SkillAI.Shared.Dtos.Careers;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace SkillAI.Presentation.Controllers
 {

@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace SkillAI.Shared.Dtos.Tracks
+﻿namespace SkillAI.Shared.Dtos.Tracks
 {
     public record CreateTrackRequest
     {
