@@ -1,9 +1,6 @@
 ﻿using SkillAI.Services.Specifications;
 using SkillAI.Shared.Dtos.Resources;
 using SkillAI.Shared.Enums;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace SkillAI.Services.Implementation
 {
@@ -51,7 +48,7 @@ namespace SkillAI.Services.Implementation
         public async Task<ApiResponse<ResourceResponse>> GetResourceByIdAsync(Guid id)
         {
             var resource = await _unitOfWork.GetGenericRepo<Resource>()
-                .GetByIdAsync(new ResourceSpecification(id));
+                .GetByIdAsync(new ResourceSpecification(id), false);
 
             if (resource is null)
                 throw new NotFoundException($"Resource with id '{id}' was not found.");

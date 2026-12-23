@@ -14,7 +14,9 @@ using SkillAI.Services.Mappers;
 using SkillAI.ServicesAbstraction.Abstractions;
 using SkillAI.Shared.Setting;
 using SkillAI.Shared.Validators.User;
+using System.Security.Claims;
 using System.Text;
+using System.Threading.RateLimiting;
 
 namespace SkillAI.Api
 {
@@ -29,6 +31,10 @@ namespace SkillAI.Api
             builder.Services.AddControllers();
             builder.Services.AddOpenApi();
             builder.Services.AddMemoryCache();
+            builder.Services.AddResponseCompression(options =>
+            {
+                options.EnableForHttps = true;
+            });
             builder.Services.AddDbContext<ApplicationDbContext>(e =>
                 e.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
             builder.Services.AddIdentity<User, IdentityRole<Guid>>(options =>
@@ -38,10 +44,16 @@ namespace SkillAI.Api
                 options.Password.RequireUppercase = true;
                 options.Password.RequireDigit = true;
                 options.User.RequireUniqueEmail = true;
+
+                options.Lockout.MaxFailedAccessAttempts = 5;
+                options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(30);
+                options.Lockout.AllowedForNewUsers = true;
             }).AddEntityFrameworkStores<ApplicationDbContext>().AddDefaultTokenProviders();
             builder.Services.Configure<JWT>(builder.Configuration.GetSection("JWT"));
             builder.Services.Configure<ResendMailing>(builder.Configuration.GetSection("Resend"));
             builder.Services.Configure<Admin>(builder.Configuration.GetSection("Admin"));
+            builder.Services.Configure<AiDeveloperSettings>(builder.Configuration.GetSection("AiDeveloper"));
+            builder.Services.AddAuthorization();
             builder.Services.AddAuthentication(options =>
             {
                 options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
@@ -60,6 +72,36 @@ namespace SkillAI.Api
                     ClockSkew = TimeSpan.Zero
                 };
             });
+            builder.Services.AddRateLimiter(options =>
+            {
+                options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+                options.AddPolicy("LoginPolicy", httpContext =>
+                {
+                    var ip = httpContext.Connection.RemoteIpAddress;
+                    return RateLimitPartition.GetFixedWindowLimiter(ip?.ToString() ?? "unknown",
+                        _ => new FixedWindowRateLimiterOptions
+                        {
+                            PermitLimit = 10,
+                            Window = TimeSpan.FromHours(1),
+                            QueueLimit = 0,
+                            AutoReplenishment = true
+                        });
+                });
+
+                options.AddPolicy("AiPolicy", httpContext =>
+                {
+                    var userId = httpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+                    return RateLimitPartition.GetFixedWindowLimiter(
+                        userId ?? httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+                        _ => new FixedWindowRateLimiterOptions
+                        {
+                            PermitLimit = 5,
+                            Window = TimeSpan.FromDays(1),
+                            QueueLimit = 0,
+                            AutoReplenishment = true
+                        });
+                });
+            });
             var apiKey = builder.Configuration["Resend:ApiKey"];
             builder.Services.AddResend(options => { options.ApiToken = apiKey!; });
             builder.Services.AddScoped<IEmailService, ResendEmailService>();
@@ -77,6 +119,16 @@ namespace SkillAI.Api
             builder.Services.AddScoped<ICareerAssessmentService, CareerAssessmentService>();
             builder.Services.AddScoped<IQuestionFavoriteTrackService, QuestionFavoriteTrackService>();
             builder.Services.AddScoped<IQuestionCareerAssessmentService, QuestionCareerAssessmentService>();
+            builder.Services.AddScoped<IRoadmapTaskService, RoadmapTaskService>();
+            builder.Services.AddScoped<IProjectService, ProjectService>();
+            builder.Services.AddScoped<IPointSettingService, PointSettingService>();
+            builder.Services.AddHttpClient<IAiDeveloperService, AiDeveloperService>((sp, client) =>
+            {
+                var settings = builder.Configuration.GetSection("AiDeveloper").Get<AiDeveloperSettings>() ?? new();
+                if (!string.IsNullOrWhiteSpace(settings.BaseUrl))
+                    client.BaseAddress = new Uri(settings.BaseUrl);
+                client.Timeout = TimeSpan.FromSeconds(settings.TimeoutInSeconds > 0 ? settings.TimeoutInSeconds : 60);
+            });
             builder.Services.AddScoped<UserMappers>();
             builder.Services.AddScoped<ProfileMappers>();
             builder.Services.AddScoped<IRefreshTokenRepo, RefreshTokenRepo>();
@@ -108,8 +160,10 @@ namespace SkillAI.Api
             }
 
             app.UseHttpsRedirection();
+            app.UseResponseCompression();
             app.UseStaticFiles();
             app.UseMiddleware<GlobalExceptionMiddleware>();
+            app.UseRateLimiter();
             app.UseAuthentication();
             app.UseAuthorization();
             app.MapControllers();
@@ -119,4 +173,3 @@ namespace SkillAI.Api
         }
     }
 }
-

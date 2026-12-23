@@ -14,14 +14,12 @@ namespace SkillAI.Services.Specifications
         public SkillSpecification(Guid id)
             : base(s => s.Id == id)
         {
-            AddIncluding(s => s.Dependencies);
             AddIncluding(s => s.Resources);
         }
 
         public SkillSpecification(string? search, Difficulty? difficulty, int? pageNumber, int? pageSize)
             : base(BuildFilter(search, difficulty))
         {
-            AddIncluding(s => s.Dependencies);
             AddIncluding(s => s.Resources);
             AddOrder(s => s.Name);
             ApplyPagenation(pageNumber, pageSize);

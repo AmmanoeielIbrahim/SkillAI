@@ -13,5 +13,7 @@ namespace SkillAI.ServicesAbstraction.Abstractions
         Task UpdateStreak(Guid UserId);
 
         Task<ApiResponse<bool>> AssignCareerAsync(Guid userId, Guid careerId);
+
+        Task<ApiResponse<PagenatedResult<StandingItemResponse>>> GetStandingAsync(StandingFilterRequest request);
     }
 }

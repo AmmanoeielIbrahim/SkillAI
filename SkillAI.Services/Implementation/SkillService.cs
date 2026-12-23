@@ -27,7 +27,6 @@ namespace SkillAI.Services.Implementation
                 Description = s.Description,
                 GainPoints = s.GainPoints,
                 Difficulty = s.Difficulty,
-                DependenciesCount = s.Dependencies?.Count ?? 0,
                 ResourcesCount = s.Resources?.Count ?? 0
             });
 
@@ -44,7 +43,7 @@ namespace SkillAI.Services.Implementation
         public async Task<ApiResponse<SkillResponse>> GetSkillByIdAsync(Guid id)
         {
             var skill = await _unitOfWork.GetGenericRepo<Skill>()
-                .GetByIdAsync(new SkillSpecification(id));
+                .GetByIdAsync(new SkillSpecification(id), false);
 
             if (skill is null)
                 throw new NotFoundException($"Skill was not found.");
@@ -56,7 +55,6 @@ namespace SkillAI.Services.Implementation
                 Description = skill.Description,
                 GainPoints = skill.GainPoints,
                 Difficulty = skill.Difficulty,
-                DependenciesCount = skill.Dependencies?.Count ?? 0,
                 ResourcesCount = skill.Resources?.Count ?? 0
             };
 
@@ -90,7 +88,6 @@ namespace SkillAI.Services.Implementation
                 Description = skill.Description,
                 GainPoints = skill.GainPoints,
                 Difficulty = skill.Difficulty,
-                DependenciesCount = 0,
                 ResourcesCount = 0
             };
 
@@ -127,7 +124,6 @@ namespace SkillAI.Services.Implementation
                 Description = skill.Description,
                 GainPoints = skill.GainPoints,
                 Difficulty = skill.Difficulty,
-                DependenciesCount = skill.Dependencies?.Count ?? 0,
                 ResourcesCount = skill.Resources?.Count ?? 0
             };
 
@@ -145,10 +141,6 @@ namespace SkillAI.Services.Implementation
             if (skill.Resources != null && skill.Resources.Count > 0)
                 throw new ConflictException(
                     $"Cannot delete skill '{skill.Name}' because it has {skill.Resources.Count} linked resource(s).");
-
-            if (skill.Dependencies != null && skill.Dependencies.Count > 0)
-                throw new ConflictException(
-                    $"Cannot delete skill '{skill.Name}' because it has {skill.Dependencies.Count} linked dependency(ies).");
 
             skillRepo.Delete(skill);
             await _unitOfWork.SaveChangesAsync();

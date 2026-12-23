@@ -13,15 +13,17 @@ namespace SkillAI.Services.Implementation
 {
     public class UserServices(UserManager<User> _userManager, IOptions<JWT> jwt, UserMappers _mappers,
         IRefreshTokenRepo _refreshTokenRepo, IFileServices _fileServices, IOtpService _otpService,
-        IStudentServices _studentServices) : IUserServices
+        IStudentServices _studentServices, SignInManager<User> _signInManager) : IUserServices
     {
         public async Task<ApiResponse<LoginResponse>> Login(LoginRequest request)
         {
             var user = await _userManager.FindByEmailAsync(request.Email) ??
                 throw new BadRequestException("Email or Password is incorrect.");
 
-            var flag = await _userManager.CheckPasswordAsync(user, request.Password);
-            if (!flag) throw new BadRequestException("Email or Password is incorrect.");
+            var flag = await _signInManager.CheckPasswordSignInAsync(user, request.Password, true);
+
+            if (flag.IsLockedOut) throw new BadRequestException("Account is locked. Please try again later.");
+            if (!flag.Succeeded) throw new BadRequestException("Email or Password is incorrect.");
 
             if (!user.EmailConfirmed)
                 throw new UnauthenticationException("Account isn't Verified");
@@ -54,10 +56,23 @@ namespace SkillAI.Services.Implementation
                 throw new BadRequestException($"Failed to register {user.FirstName} : {errors}");
             }
 
-            await _userManager.AddToRoleAsync(user, "User");
-            await _studentServices.IntialCreate(user.Id);
+            try
+            {
+                var roleResult = await _userManager.AddToRoleAsync(user, "User");
+                if (!roleResult.Succeeded)
+                {
+                    var errors = string.Join(", ", roleResult.Errors.Select(e => e.Description));
+                    throw new BadRequestException($"Failed to assign role: {errors}");
+                }
 
-            await _otpService.SendOtp(user.Id, user.Email!);
+                await _studentServices.IntialCreate(user.Id);
+                await _otpService.SendOtp(user.Id, user.Email!);
+            }
+            catch
+            {
+                await _userManager.DeleteAsync(user);
+                throw;
+            }
             return ApiResponse<bool>.Success(true, "Sent your otp.");
         }
 
@@ -100,6 +115,9 @@ namespace SkillAI.Services.Implementation
 
             var user = await _userManager.FindByIdAsync(storedRefreshToken.UserId.ToString()) ??
                 throw new NotFoundException("Not Found This Account user.");
+
+            if (!user.EmailConfirmed)
+                throw new UnauthenticationException("Account isn't Verified");
 
             var Token = await CreateTokenAsync(user);
             string RefreshToken = await CreateRefreshToken();
@@ -194,7 +212,7 @@ namespace SkillAI.Services.Implementation
             var user = await _userManager.FindByEmailAsync(request.Email) ??
                throw new NotFoundException("Not Found Account with this email.");
 
-            bool flag = await _otpService.VerifyOtp(user.Id, request.OTP);
+            bool flag = await _otpService.VerifyOtp(user.Id, request.OTP, confirmEmail: false);
             if (!flag)
                 throw new BadRequestException("OTP is incorrect please try again.");
 
@@ -215,7 +233,7 @@ namespace SkillAI.Services.Implementation
             var user = await _userManager.FindByEmailAsync(request.Email) ??
                 throw new NotFoundException("Not Found Account with this email.");
 
-            bool flag = await _otpService.VerifyOtp(user.Id, request.OTP);
+            bool flag = await _otpService.VerifyOtp(user.Id, request.OTP, confirmEmail: true);
             string message = (flag ? "Account is Verfied now." : "OTP is incorrect please try again.");
             return ApiResponse<bool>.Success(flag, message);
         }

@@ -1,0 +1,146 @@
+[
+  {
+    "Id": "90000000-0000-0000-0000-000000000001",
+    "Key": "AssessmentScorePerPercent",
+    "Name": "Assessment Score (per 1%)",
+    "Description": "Points awarded for each 1% of the assessment score.",
+    "Points": 2,
+    "IsActive": true
+  },
+  {
+    "Id": "90000000-0000-0000-0000-000000000002",
+    "Key": "ProjectCodeQualityPerPercent",
+    "Name": "Project Code Quality (per 1%)",
+    "Description": "Points awarded for each 1% of the submitted project code quality.",
+    "Points": 2,
+    "IsActive": true
+  },
+  {
+    "Id": "90000000-0000-0000-0000-000000000003",
+    "Key": "DailyLogin",
+    "Name": "Daily Login",
+    "Description": "Points awarded once per day when the student logs in.",
+    "Points": 10,
+    "IsActive": true
+  },
+  {
+    "Id": "90000000-0000-0000-0000-000000000004",
+    "Key": "CompleteStreak",
+    "Name": "New Max Streak Bonus",
+    "Description": "Bonus points awarded when the student surpasses their highest streak.",
+    "Points": 25,
+    "IsActive": true
+  },
+  {
+    "Id": "90000000-0000-0000-0000-000000000010",
+    "Key": "SkillBeginner",
+    "Name": "Complete Beginner Skill",
+    "Description": "Points awarded when completing a Beginner difficulty skill.",
+    "Points": 20,
+    "IsActive": true
+  },
+  {
+    "Id": "90000000-0000-0000-0000-000000000011",
+    "Key": "SkillIntermediate",
+    "Name": "Complete Intermediate Skill",
+    "Description": "Points awarded when completing an Intermediate difficulty skill.",
+    "Points": 40,
+    "IsActive": true
+  },
+  {
+    "Id": "90000000-0000-0000-0000-000000000012",
+    "Key": "SkillAdvanced",
+    "Name": "Complete Advanced Skill",
+    "Description": "Points awarded when completing an Advanced difficulty skill.",
+    "Points": 70,
+    "IsActive": true
+  },
+  {
+    "Id": "90000000-0000-0000-0000-000000000013",
+    "Key": "SkillExpert",
+    "Name": "Complete Expert Skill",
+    "Description": "Points awarded when completing an Expert difficulty skill.",
+    "Points": 100,
+    "IsActive": true
+  },
+  {
+    "Id": "90000000-0000-0000-0000-000000000020",
+    "Key": "LevelBeginner",
+    "Name": "Reach Beginner Level",
+    "Description": "Points awarded when reaching Beginner user level.",
+    "Points": 25,
+    "IsActive": true
+  },
+  {
+    "Id": "90000000-0000-0000-0000-000000000021",
+    "Key": "LevelElementary",
+    "Name": "Reach Elementary Level",
+    "Description": "Points awarded when reaching Elementary user level.",
+    "Points": 50,
+    "IsActive": true
+  },
+  {
+    "Id": "90000000-0000-0000-0000-000000000022",
+    "Key": "LevelPreIntermediate",
+    "Name": "Reach Pre-Intermediate Level",
+    "Description": "Points awarded when reaching Pre-Intermediate user level.",
+    "Points": 75,
+    "IsActive": true
+  },
+  {
+    "Id": "90000000-0000-0000-0000-000000000023",
+    "Key": "LevelIntermediate",
+    "Name": "Reach Intermediate Level",
+    "Description": "Points awarded when reaching Intermediate user level.",
+    "Points": 100,
+    "IsActive": true
+  },
+  {
+    "Id": "90000000-0000-0000-0000-000000000024",
+    "Key": "LevelUpperIntermediate",
+    "Name": "Reach Upper-Intermediate Level",
+    "Description": "Points awarded when reaching Upper-Intermediate user level.",
+    "Points": 125,
+    "IsActive": true
+  },
+  {
+    "Id": "90000000-0000-0000-0000-000000000025",
+    "Key": "LevelAdvanced",
+    "Name": "Reach Advanced Level",
+    "Description": "Points awarded when reaching Advanced user level.",
+    "Points": 150,
+    "IsActive": true
+  },
+  {
+    "Id": "90000000-0000-0000-0000-000000000026",
+    "Key": "LevelProficient",
+    "Name": "Reach Proficient Level",
+    "Description": "Points awarded when reaching Proficient user level.",
+    "Points": 175,
+    "IsActive": true
+  },
+  {
+    "Id": "90000000-0000-0000-0000-000000000027",
+    "Key": "LevelExpert",
+    "Name": "Reach Expert Level",
+    "Description": "Points awarded when reaching Expert user level.",
+    "Points": 200,
+    "IsActive": true
+  },
+  {
+    "Id": "90000000-0000-0000-0000-000000000028",
+    "Key": "LevelMaster",
+    "Name": "Reach Master Level",
+    "Description": "Points awarded when reaching Master user level.",
+    "Points": 250,
+    "IsActive": true
+  },
+  {
+    "Id": "90000000-0000-0000-0000-000000000029",
+    "Key": "LevelGrandMaster",
+    "Name": "Reach GrandMaster Level",
+    "Description": "Points awarded when reaching GrandMaster user level.",
+    "Points": 300,
+    "IsActive": true
+  }
+]

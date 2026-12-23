@@ -1,10 +1,12 @@
 ﻿using SkillAI.Shared.Dtos.Student;
-using System.Security.Claims;
 
 namespace SkillAI.Presentation.Controllers
 {
     [Authorize(Roles = "User")]
-    public class StudentController(IStudentServices _services, IValidator<UpdateStudentRequest> _validatorUpdate)
+    public class StudentController(
+        IStudentServices _services,
+        IValidator<UpdateStudentRequest> _validatorUpdate,
+        IValidator<StandingFilterRequest> _validatorStanding)
         : ApiController
     {
         [HttpPut]
@@ -28,11 +30,18 @@ namespace SkillAI.Presentation.Controllers
         [HttpPut("career/{careerId:guid}")]
         public async Task<ActionResult<ApiResponse<bool>>> AssignCareer(Guid careerId)
         {
-            var userIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            if (!Guid.TryParse(userIdClaim, out var userId))
-                return Unauthorized();
-
+            var userId = GetCurrentUserId();
             var result = await _services.AssignCareerAsync(userId, careerId);
+            return Ok(result);
+        }
+
+        [Authorize]
+        [HttpGet("Standing")]
+        public async Task<ActionResult<ApiResponse<PagenatedResult<StandingItemResponse>>>> GetStanding(
+            [FromQuery] StandingFilterRequest request)
+        {
+            CheckValidator(_validatorStanding, request);
+            var result = await _services.GetStandingAsync(request);
             return Ok(result);
         }
     }

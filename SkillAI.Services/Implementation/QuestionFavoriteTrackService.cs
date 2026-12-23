@@ -1,9 +1,12 @@
 ﻿using SkillAI.Services.Specifications;
+using SkillAI.Shared.Dtos.AiDeveloper;
 using SkillAI.Shared.Dtos.FavoriteTrack.Questions;
 
 namespace SkillAI.Services.Implementation
 {
-    public class QuestionFavoriteTrackService(IUnitOfWork _unitOfWork) : IQuestionFavoriteTrackService
+    public class QuestionFavoriteTrackService(
+        IUnitOfWork _unitOfWork,
+        IAiDeveloperService _aiDeveloperService) : IQuestionFavoriteTrackService
     {
         public async Task<ApiResponse<bool>> Add(CreateQuestionFavoriteTrackRequest request)
         {
@@ -55,7 +58,7 @@ namespace SkillAI.Services.Implementation
         public async Task<ApiResponse<QuestionFavoriteTrackResponse>> Get(Guid questionId)
         {
             var specification = new CareerQuestionByIdSpecification(questionId);
-            var question = await _unitOfWork.GetGenericRepo<CareerQuestion>().GetByIdAsync(specification) ??
+            var question = await _unitOfWork.GetGenericRepo<CareerQuestion>().GetByIdAsync(specification, false) ??
                 throw new NotFoundException("Not found question.");
 
             var optionIds = question.Options.Select(o => o.Id).ToList();
@@ -187,6 +190,88 @@ namespace SkillAI.Services.Implementation
 
             await _unitOfWork.SaveChangesAsync();
             return ApiResponse<bool>.Success(true);
+        }
+
+        public async Task<ApiResponse<GenerateTrackQuestionsResultResponse>> GenerateByAi(
+            GenerateTrackQuestionsRequest request)
+        {
+            var tracks = (await _unitOfWork.GetGenericRepo<Track>().GetAllAsync()).ToList();
+            if (tracks.Count == 0)
+                throw new BadRequestException("No tracks available in the system.");
+
+            var aiRequest = new AiGenerateTrackQuestionsRequest
+            {
+                QuestionsCount = request.QuestionsCount,
+                Tracks = tracks.Select(t => new AiTrackItemDto
+                {
+                    Id = t.Id,
+                    Title = t.Title,
+                    Description = t.Description
+                }).ToList()
+            };
+
+            var aiResponse = await _aiDeveloperService.GenerateTrackQuestionsAsync(aiRequest);
+            if (aiResponse.Questions is not { Count: > 0 })
+                throw new BadRequestException("AI Developer API returned no track recommendation questions.");
+
+            var validTrackIds = tracks.Select(t => t.Id).ToHashSet();
+            List<CareerQuestion> newQuestions = [];
+            List<QuestionOption> newOptions = [];
+            List<OptionTrackWeight> newWeights = [];
+
+            foreach (var q in aiResponse.Questions)
+            {
+                if (string.IsNullOrWhiteSpace(q.Content) || q.Options.Count < 2)
+                    continue;
+
+                var question = new CareerQuestion
+                {
+                    Id = Guid.CreateVersion7(),
+                    Content = q.Content,
+                    IsActive = true
+                };
+                newQuestions.Add(question);
+
+                foreach (var opt in q.Options)
+                {
+                    if (string.IsNullOrWhiteSpace(opt.Content))
+                        continue;
+
+                    var option = new QuestionOption
+                    {
+                        Id = Guid.CreateVersion7(),
+                        CareerQuestionId = question.Id,
+                        Content = opt.Content
+                    };
+                    newOptions.Add(option);
+
+                    newWeights.AddRange(opt.Weights
+                        .Where(w => validTrackIds.Contains(w.TrackId))
+                        .GroupBy(w => w.TrackId)
+                        .Select(g => new OptionTrackWeight
+                        {
+                            QuestionOptionId = option.Id,
+                            TrackId = g.Key,
+                            Points = g.First().Points
+                        }));
+                }
+            }
+
+            if (newQuestions.Count == 0)
+                throw new BadRequestException("AI Developer API returned no valid track recommendation questions.");
+
+            await _unitOfWork.GetGenericRepo<CareerQuestion>().AddRangeAsync(newQuestions);
+            await _unitOfWork.GetGenericRepo<QuestionOption>().AddRangeAsync(newOptions);
+            await _unitOfWork.GetGenericRepo<OptionTrackWeight>().AddRangeAsync(newWeights);
+            await _unitOfWork.SaveChangesAsync();
+
+            var result = new GenerateTrackQuestionsResultResponse
+            {
+                CreatedCount = newQuestions.Count,
+                QuestionIds = newQuestions.Select(q => q.Id).ToList()
+            };
+
+            return ApiResponse<GenerateTrackQuestionsResultResponse>.Success(result);
         }
 
         private static QuestionFavoriteTrackResponse MapToResponse(CareerQuestion question, List<OptionTrackWeight> weights)

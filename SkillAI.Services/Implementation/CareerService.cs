@@ -42,7 +42,7 @@ namespace SkillAI.Services.Implementation
         public async Task<ApiResponse<CareerResponse>> GetCareerByIdAsync(Guid id)
         {
             var career = await _unitOfWork.GetGenericRepo<Career>()
-                .GetByIdAsync(new CareerSpecification(id));
+                .GetByIdAsync(new CareerSpecification(id), false);
 
             if (career is null)
                 throw new NotFoundException($"Career was not found.");

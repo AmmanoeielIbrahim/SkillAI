@@ -1,8 +1,5 @@
 ﻿using SkillAI.Shared.Dtos.Resources;
 using SkillAI.Shared.Enums;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace SkillAI.ServicesAbstraction.Abstractions
 {
@@ -17,8 +14,11 @@ namespace SkillAI.ServicesAbstraction.Abstractions
             int? pageSize = 10);
 
         Task<ApiResponse<ResourceResponse>> GetResourceByIdAsync(Guid id);
+
         Task<ApiResponse<ResourceResponse>> CreateResourceAsync(ResourceRequest request);
+
         Task<ApiResponse<ResourceResponse>> UpdateResourceAsync(Guid id, ResourceRequest request);
+
         Task<ApiResponse<bool>> DeleteResourceAsync(Guid id);
     }
 }

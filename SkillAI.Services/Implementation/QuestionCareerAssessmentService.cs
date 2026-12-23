@@ -1,9 +1,11 @@
 using SkillAI.Services.Specifications;
+using SkillAI.Shared.Dtos.AiDeveloper;
 using SkillAI.Shared.Dtos.CareerAssessment.Questions;
 
 namespace SkillAI.Services.Implementation
 {
-    public class QuestionCareerAssessmentService(IUnitOfWork _unitOfWork) : IQuestionCareerAssessmentService
+    public class QuestionCareerAssessmentService(IUnitOfWork _unitOfWork,
+        IAiDeveloperService _aiDeveloperService) : IQuestionCareerAssessmentService
     {
         public async Task<ApiResponse<bool>> Add(CreateQuestionCareerAssessmentRequest request)
         {
@@ -48,7 +50,7 @@ namespace SkillAI.Services.Implementation
         public async Task<ApiResponse<QuestionCareerAssessmentResponse>> Get(Guid questionId)
         {
             var specification = new QuestionByIdSpecification(questionId, true);
-            var question = await _unitOfWork.GetGenericRepo<Question>().GetByIdAsync(specification) ??
+            var question = await _unitOfWork.GetGenericRepo<Question>().GetByIdAsync(specification, false) ??
                 throw new NotFoundException("Not found question.");
 
             var result = MapToResponse(question);
@@ -128,6 +130,79 @@ namespace SkillAI.Services.Implementation
 
             await _unitOfWork.SaveChangesAsync();
             return ApiResponse<bool>.Success(true);
+        }
+
+        public async Task<ApiResponse<GenerateQuestionsResultResponse>> GenerateByAi(
+            GenerateAssessmentQuestionsRequest request)
+        {
+            var requestedSkillIds = request.SkillIds.Distinct().ToList();
+            var skillsSpec = new SkillsByIdsSpecification(requestedSkillIds);
+            var skills = (await _unitOfWork.GetGenericRepo<Skill>().GetAllAsync(skillsSpec)).ToList();
+
+            if (skills.Count == 0)
+                throw new NotFoundException("No matching skills found.");
+
+            var missingSkillIds = requestedSkillIds.Except(skills.Select(s => s.Id)).ToList();
+            if (missingSkillIds.Count > 0)
+                throw new NotFoundException($"Skills not found: {string.Join(", ", missingSkillIds)}.");
+
+            var aiRequest = new AiGenerateAssessmentQuestionsRequest
+            {
+                QuestionsPerSkill = request.QuestionsPerSkill,
+                Skills = skills.Select(s => new AiSkillItemDto
+                {
+                    Id = s.Id,
+                    Name = s.Name
+                }).ToList()
+            };
+
+            var aiResponse = await _aiDeveloperService.GenerateAssessmentQuestionsAsync(aiRequest);
+            if (aiResponse.Questions is not { Count: > 0 })
+                throw new BadRequestException("AI Developer API returned no questions.");
+
+            var validSkillIds = skills.Select(s => s.Id).ToHashSet();
+            List<Question> newQuestions = [];
+            List<Answer> newAnswers = [];
+
+            foreach (var q in aiResponse.Questions)
+            {
+                if (!validSkillIds.Contains(q.SkillId) || string.IsNullOrWhiteSpace(q.Content) || q.Answers.Count < 2)
+                    continue;
+
+                var question = new Question
+                {
+                    Id = Guid.CreateVersion7(),
+                    Content = q.Content,
+                    ExplanationAnswer = q.ExplanationAnswer,
+                    IsActive = true,
+                    Score = q.Score > 0 ? q.Score : 10,
+                    SkillId = q.SkillId
+                };
+                newQuestions.Add(question);
+
+                newAnswers.AddRange(q.Answers.Select(a => new Answer
+                {
+                    Id = Guid.CreateVersion7(),
+                    QuestionId = question.Id,
+                    Content = a.Content,
+                    IsCorrect = a.IsCorrect
+                }));
+            }
+
+            if (newQuestions.Count == 0)
+                throw new BadRequestException("AI Developer API returned no valid questions for the requested skills.");
+
+            await _unitOfWork.GetGenericRepo<Question>().AddRangeAsync(newQuestions);
+            await _unitOfWork.GetGenericRepo<Answer>().AddRangeAsync(newAnswers);
+            await _unitOfWork.SaveChangesAsync();
+
+            var result = new GenerateQuestionsResultResponse
+            {
+                CreatedCount = newQuestions.Count,
+                QuestionIds = newQuestions.Select(q => q.Id).ToList()
+            };
+
+            return ApiResponse<GenerateQuestionsResultResponse>.Success(result);
         }
 
         private static QuestionCareerAssessmentResponse MapToResponse(Question question)

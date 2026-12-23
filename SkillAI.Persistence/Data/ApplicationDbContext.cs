@@ -21,13 +21,12 @@ namespace SkillAI.Persistence.Data
         public DbSet<OptionTrackWeight> OptionTrackWeights { get; set; }
         public DbSet<QuestionOption> QuestionOptions { get; set; }
         public DbSet<RecommendedTrack> RecommendedTracks { get; set; }
-        public DbSet<Notification> Notifications { get; set; }
+        public DbSet<PointSetting> PointSettings { get; set; }
         public DbSet<Profile> Profiles { get; set; }
         public DbSet<Project> Projects { get; set; }
         public DbSet<Question> Questions { get; set; }
         public DbSet<Resource> Resources { get; set; }
         public DbSet<Skill> Skills { get; set; }
-        public DbSet<SkillDependency> SkillDependencies { get; set; }
         public DbSet<RoadmapTask> Tasks { get; set; }
         public DbSet<Track> Tracks { get; set; }
         public DbSet<UserAchievement> UserAchievements { get; set; }
