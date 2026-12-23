@@ -9,12 +9,14 @@ namespace SkillAI.Shared.Enums
 
         // Complete Skill by Difficulty
         SkillBeginner = 10,
+
         SkillIntermediate = 11,
         SkillAdvanced = 12,
         SkillExpert = 13,
 
         // User Level Achieved
         LevelBeginner = 20,
+
         LevelElementary = 21,
         LevelPreIntermediate = 22,
         LevelIntermediate = 23,

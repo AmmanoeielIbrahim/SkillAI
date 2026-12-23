@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.RateLimiting;
 using SkillAI.Shared.Dtos.Projects;
 
 namespace SkillAI.Presentation.Controllers
@@ -27,6 +28,7 @@ namespace SkillAI.Presentation.Controllers
         }
 
         [HttpPost("Submit")]
+        [EnableRateLimiting("AiPolicy")]
         public async Task<ActionResult<ApiResponse<ProjectSubmitResponse>>> Submit(SubmitProjectRequest request)
         {
             CheckValidator(_validatorSubmit, request);

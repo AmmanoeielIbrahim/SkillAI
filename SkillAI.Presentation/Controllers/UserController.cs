@@ -1,8 +1,10 @@
 ﻿using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.RateLimiting;
 using SkillAI.Shared.Dtos.User;
 
 namespace SkillAI.Presentation.Controllers
 {
+    [EnableRateLimiting("LoginPolicy")]
     public class UserController(IUserServices _userServices, IValidator<LoginRequest> _validatorLogin,
        IValidator<RegisterRequest> _validatorRegister, IValidator<RefreshTokenRequest> _validatorRefresh
         , IValidator<VerfiedAccountRequest> _validatorVerfied, IValidator<ResetPasswordRequest> _validatorReset

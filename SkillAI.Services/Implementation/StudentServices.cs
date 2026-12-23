@@ -94,5 +94,43 @@ namespace SkillAI.Services.Implementation
 
             return ApiResponse<bool>.Success(true, "Career assigned successfully.");
         }
+
+        public async Task<ApiResponse<PagenatedResult<StandingItemResponse>>> GetStandingAsync(StandingFilterRequest request)
+        {
+            if (!request.PageIndex.HasValue || request.PageIndex <= 0) request.PageIndex = 1;
+            if (!request.PageSize.HasValue || request.PageSize <= 0 || request.PageSize > 10) request.PageSize = 10;
+
+            var repo = _unitOfWork.GetGenericRepo<Profile>();
+
+            var countSpec = new StandingFilterSpecification(request);
+            var totalCount = await repo.GetCountAsync(countSpec);
+
+            var dataSpec = new StandingFilterSpecification(request, applyPagination: true);
+            var profiles = (await repo.GetAllAsync(dataSpec, withTracking: false)).ToList();
+
+            var startRank = dataSpec.Skip + 1;
+            var items = profiles.Select((p, index) => new StandingItemResponse
+            {
+                Rank = startRank + index,
+                UserId = p.UserId,
+                FullName = p.User?.FullName ?? string.Empty,
+                UserName = p.User?.UserName ?? string.Empty,
+                AvatarUrl = p.User?.AvatarUrl,
+                XP = p.XP,
+                Level = p.Level,
+                StreakCount = p.StreakCount,
+                MaxStreak = p.MaxStreak,
+                CareerId = p.CareerId,
+                CareerName = p.Career?.Name,
+                TrackId = p.Career?.TrackId,
+                TrackTitle = p.Career?.Track?.Title
+            }).ToList();
+
+            return PagenatedResult<StandingItemResponse>.Success(
+                request.PageIndex.Value,
+                request.PageSize.Value,
+                totalCount,
+                items);
+        }
     }
 }

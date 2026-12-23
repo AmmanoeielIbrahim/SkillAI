@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.RateLimiting;
 using SkillAI.Shared.Dtos.RoadmapTasks;
 
 namespace SkillAI.Presentation.Controllers
@@ -8,6 +9,7 @@ namespace SkillAI.Presentation.Controllers
         IValidator<RoadmapTaskFilterRequest> _validatorFilters) : ApiController
     {
         [HttpPost]
+        [EnableRateLimiting("AiPolicy")]
         public async Task<ActionResult<ApiResponse<RoadmapTaskResponse>>> Create()
         {
             var userId = GetCurrentUserId();

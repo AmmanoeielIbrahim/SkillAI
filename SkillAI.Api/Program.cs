@@ -14,7 +14,9 @@ using SkillAI.Services.Mappers;
 using SkillAI.ServicesAbstraction.Abstractions;
 using SkillAI.Shared.Setting;
 using SkillAI.Shared.Validators.User;
+using System.Security.Claims;
 using System.Text;
+using System.Threading.RateLimiting;
 
 namespace SkillAI.Api
 {
@@ -42,11 +44,16 @@ namespace SkillAI.Api
                 options.Password.RequireUppercase = true;
                 options.Password.RequireDigit = true;
                 options.User.RequireUniqueEmail = true;
+
+                options.Lockout.MaxFailedAccessAttempts = 5;
+                options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(30);
+                options.Lockout.AllowedForNewUsers = true;
             }).AddEntityFrameworkStores<ApplicationDbContext>().AddDefaultTokenProviders();
             builder.Services.Configure<JWT>(builder.Configuration.GetSection("JWT"));
             builder.Services.Configure<ResendMailing>(builder.Configuration.GetSection("Resend"));
             builder.Services.Configure<Admin>(builder.Configuration.GetSection("Admin"));
             builder.Services.Configure<AiDeveloperSettings>(builder.Configuration.GetSection("AiDeveloper"));
+            builder.Services.AddAuthorization();
             builder.Services.AddAuthentication(options =>
             {
                 options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
@@ -64,6 +71,36 @@ namespace SkillAI.Api
                     IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration.GetRequiredSection("JWT")["SecretKey"]!)),
                     ClockSkew = TimeSpan.Zero
                 };
+            });
+            builder.Services.AddRateLimiter(options =>
+            {
+                options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+                options.AddPolicy("LoginPolicy", httpContext =>
+                {
+                    var ip = httpContext.Connection.RemoteIpAddress;
+                    return RateLimitPartition.GetFixedWindowLimiter(ip?.ToString() ?? "unknown",
+                        _ => new FixedWindowRateLimiterOptions
+                        {
+                            PermitLimit = 10,
+                            Window = TimeSpan.FromHours(1),
+                            QueueLimit = 0,
+                            AutoReplenishment = true
+                        });
+                });
+
+                options.AddPolicy("AiPolicy", httpContext =>
+                {
+                    var userId = httpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+                    return RateLimitPartition.GetFixedWindowLimiter(
+                        userId ?? httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+                        _ => new FixedWindowRateLimiterOptions
+                        {
+                            PermitLimit = 5,
+                            Window = TimeSpan.FromDays(1),
+                            QueueLimit = 0,
+                            AutoReplenishment = true
+                        });
+                });
             });
             var apiKey = builder.Configuration["Resend:ApiKey"];
             builder.Services.AddResend(options => { options.ApiToken = apiKey!; });
@@ -126,6 +163,7 @@ namespace SkillAI.Api
             app.UseResponseCompression();
             app.UseStaticFiles();
             app.UseMiddleware<GlobalExceptionMiddleware>();
+            app.UseRateLimiter();
             app.UseAuthentication();
             app.UseAuthorization();
             app.MapControllers();
