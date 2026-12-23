@@ -1,7 +1,4 @@
 ﻿using SkillAI.Shared.Dtos.Skills;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace SkillAI.Shared.Validators.Skills
 {

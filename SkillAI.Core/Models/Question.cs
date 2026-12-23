@@ -14,8 +14,6 @@
         public Guid SkillId { get; set; }
         public Skill Skill { get; set; } = default!;
 
-        public Guid AssessmentId { get; set; }
-        public Assessment Assessment { get; set; } = default!;
         public ICollection<Answer> Answers { get; set; } = [];
 
         #endregion Relations

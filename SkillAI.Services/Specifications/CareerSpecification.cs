@@ -1,8 +1,5 @@
 ﻿using SkillAI.Core.Abstractions.Specifications;
-using System;
-using System.Collections.Generic;
 using System.Linq.Expressions;
-using System.Text;
 
 namespace SkillAI.Services.Specifications
 {
@@ -19,6 +16,7 @@ namespace SkillAI.Services.Specifications
             AddIncluding(c => c.Track);
             AddIncluding(c => c.Skills);
         }
+
         public CareerSpecification(string? search, Guid? trackId, int? pageNumber, int? pageSize)
             : base(BuildFilter(search, trackId))
         {

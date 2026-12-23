@@ -12,8 +12,8 @@ namespace SkillAI.ServicesAbstraction.Abstractions
 
         Task<ApiResponse<PagenatedResult<QuestionFavoriteTrackResponse>>> GetAll(FiltersQuestionFavoriteTrackRequest request);
 
-        //Task<ApiResponse<>> AddAll(CreateQuestionFavoriteTrackRequest request);
-
         Task<ApiResponse<QuestionFavoriteTrackResponse>> Get(Guid questionId);
+
+        //Task<ApiResponse<>> AddAll( request);
     }
 }

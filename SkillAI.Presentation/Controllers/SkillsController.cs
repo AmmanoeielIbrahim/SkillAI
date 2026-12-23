@@ -1,8 +1,5 @@
 ﻿using SkillAI.Shared.Dtos.Skills;
 using SkillAI.Shared.Enums;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace SkillAI.Presentation.Controllers
 {

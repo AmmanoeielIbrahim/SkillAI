@@ -1,17 +1,12 @@
-﻿using SkillAI.Core.Models;
-using System.Linq.Expressions;
-using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using System.Linq.Expressions;
 
 namespace SkillAI.Core.Abstractions.Specifications
 {
     public class TrackSpecification : BaseSpecification<Track>
     {
-        public TrackSpecification(string? search) 
+        public TrackSpecification(string? search)
             : base(BuildFilter(search))
         {
-                       
         }
 
         public TrackSpecification(Guid id)
