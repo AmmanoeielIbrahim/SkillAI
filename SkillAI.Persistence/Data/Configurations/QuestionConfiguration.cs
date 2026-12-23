@@ -9,7 +9,6 @@
             builder.Property(e => e.IsActive).HasDefaultValue(true);
             builder.Property(e => e.CreatedAt).HasDefaultValueSql("SYSUTCDATETIME()");
             builder.HasOne(e => e.Skill).WithMany();
-            builder.HasOne(e => e.Assessment).WithMany(e => e.Questions);
             builder.HasMany(e => e.Answers).WithOne(e => e.Question).HasForeignKey(e => e.QuestionId);
         }
     }

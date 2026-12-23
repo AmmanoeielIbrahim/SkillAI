@@ -8,8 +8,8 @@ namespace SkillAI.Services.Specifications
         public CareerAssessmentsFilterSpecification(Guid userId, CareerAssessmentFilterRequest request)
             : base(e => e.UserId == userId &&
                 (!request.IsFinished.HasValue || (request.IsFinished.Value ? e.FinishedAt != null : e.FinishedAt == null)) &&
-                (!request.MinScore.HasValue || (e.TotalScore.HasValue && e.TotalScore.Value >= request.MinScore.Value)) &&
-                (!request.MaxScore.HasValue || (e.TotalScore.HasValue && e.TotalScore.Value <= request.MaxScore.Value)) &&
+                (!request.MinScore.HasValue || (e.MyScore.HasValue && e.MyScore.Value >= request.MinScore.Value)) &&
+                (!request.MaxScore.HasValue || (e.MyScore.HasValue && e.MyScore.Value <= request.MaxScore.Value)) &&
                 (!request.FromDate.HasValue || (e.StartedAt.HasValue && e.StartedAt.Value >= request.FromDate.Value)) &&
                 (!request.ToDate.HasValue || (e.StartedAt.HasValue && e.StartedAt.Value <= request.ToDate.Value)))
         {

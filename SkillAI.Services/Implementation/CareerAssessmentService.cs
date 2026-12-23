@@ -37,11 +37,16 @@ namespace SkillAI.Services.Implementation
             if (questionIds.Count == 0)
                 throw new BadRequestException("No questions available for your career.");
 
+            var questionsSpec = new QuestionsByIdsSpecification(questionIds);
+            var selectedQuestions = await _unitOfWork.GetGenericRepo<Question>().GetAllAsync(questionsSpec);
+            var totalScore = selectedQuestions.Sum(q => q.Score);
+
             Assessment assessment = new()
             {
                 Id = Guid.CreateVersion7(),
                 UserId = userId,
-                StartedAt = DateTime.UtcNow
+                StartedAt = DateTime.UtcNow,
+                TotalScore = totalScore
             };
             await _unitOfWork.GetGenericRepo<Assessment>().AddAsync(assessment);
 
@@ -92,6 +97,7 @@ namespace SkillAI.Services.Implementation
                 StartedAt = assessment.StartedAt,
                 FinishedAt = assessment.FinishedAt,
                 TotalScore = assessment.TotalScore,
+                MyScore = assessment.MyScore,
                 Questions = questionsDto
             };
 
@@ -115,6 +121,7 @@ namespace SkillAI.Services.Implementation
                 StartedAt = a.StartedAt,
                 FinishedAt = a.FinishedAt,
                 TotalScore = a.TotalScore,
+                MyScore = a.MyScore,
                 IsFinished = a.FinishedAt.HasValue
             }).ToList();
 
@@ -136,8 +143,8 @@ namespace SkillAI.Services.Implementation
             var assessmentAnswers = await _unitOfWork.GetGenericRepo<AssessmentAnswer>()
                 .GetAllAsync(answersSpec, withTracking: true);
 
+            int myScore = 0;
             int totalScore = 0;
-            int maxScore = 0;
 
             foreach (var item in assessmentAnswers)
             {
@@ -148,17 +155,18 @@ namespace SkillAI.Services.Implementation
                     ?? throw new BadRequestException("Invalid answer option for one or more questions.");
 
                 item.AnswerId = selectedAnswer.Id;
-                maxScore += item.Question.Score;
+                totalScore += item.Question.Score;
 
                 if (selectedAnswer.IsCorrect)
-                    totalScore += item.Question.Score;
+                    myScore += item.Question.Score;
             }
 
-            decimal percentage = maxScore > 0 ? Math.Round((decimal)totalScore / maxScore * 100m, 2) : 0m;
+            decimal percentage = totalScore > 0 ? Math.Round((decimal)myScore / totalScore * 100m, 2) : 0m;
 
             var level = CalculateUserLevel(percentage);
 
             assessment.TotalScore = totalScore;
+            assessment.MyScore = myScore;
             assessment.FinishedAt = DateTime.UtcNow;
 
             var profile = await _unitOfWork.GetGenericRepo<Profile>().GetByIdAsync(userId)
@@ -171,7 +179,7 @@ namespace SkillAI.Services.Implementation
             CareerAssessmentResultResponse result = new()
             {
                 TotalScore = totalScore,
-                MaxScore = maxScore,
+                MyScore = myScore,
                 Percentage = percentage,
                 Level = level,
                 FinishedAt = assessment.FinishedAt.Value

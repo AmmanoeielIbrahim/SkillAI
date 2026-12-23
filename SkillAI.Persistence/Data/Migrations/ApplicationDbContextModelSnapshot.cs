@@ -221,6 +221,9 @@ namespace SkillAI.Persistence.Data.Migrations
                     b.Property<DateTime?>("FinishedAt")
                         .HasColumnType("datetime2");
 
+                    b.Property<int?>("MyScore")
+                        .HasColumnType("int");
+
                     b.Property<DateTime?>("StartedAt")
                         .HasColumnType("datetime2");
 
@@ -519,9 +522,6 @@ namespace SkillAI.Persistence.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid>("AssessmentId")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<string>("Content")
                         .IsRequired()
                         .HasMaxLength(500)
@@ -548,8 +548,6 @@ namespace SkillAI.Persistence.Data.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("AssessmentId");
 
                     b.HasIndex("SkillId");
 
@@ -1137,19 +1135,11 @@ namespace SkillAI.Persistence.Data.Migrations
 
             modelBuilder.Entity("SkillAI.Core.Models.Question", b =>
                 {
-                    b.HasOne("SkillAI.Core.Models.Assessment", "Assessment")
-                        .WithMany("Questions")
-                        .HasForeignKey("AssessmentId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.HasOne("SkillAI.Core.Models.Skill", "Skill")
                         .WithMany()
                         .HasForeignKey("SkillId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.Navigation("Assessment");
 
                     b.Navigation("Skill");
                 });
@@ -1271,8 +1261,6 @@ namespace SkillAI.Persistence.Data.Migrations
             modelBuilder.Entity("SkillAI.Core.Models.Assessment", b =>
                 {
                     b.Navigation("AssessmentAnswers");
-
-                    b.Navigation("Questions");
                 });
 
             modelBuilder.Entity("SkillAI.Core.Models.AssessmentAttempt", b =>
