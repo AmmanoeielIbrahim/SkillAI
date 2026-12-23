@@ -1,4 +1,5 @@
-﻿using SkillAI.Services.Specifications;
+﻿using Microsoft.Extensions.Caching.Memory;
+using SkillAI.Services.Specifications;
 using SkillAI.Shared.Dtos.Student;
 using SkillAI.Shared.Enums;
 
@@ -7,8 +8,11 @@ namespace SkillAI.Services.Implementation
     public class StudentServices(
         IUnitOfWork _unitOfWork,
         ProfileMappers _mappers,
-        IPointSettingService _pointSettingService) : IStudentServices
+        IPointSettingService _pointSettingService,
+        IMemoryCache _cache) : IStudentServices
     {
+        private static readonly TimeSpan StandingCacheTtl = TimeSpan.FromHours(1);
+
         public async Task<ApiResponse<StudentResponse>> GetProfile(Guid userId)
         {
             var specification = new ProfileIncludeingCareerAndTrackSpecification(userId);
@@ -100,6 +104,10 @@ namespace SkillAI.Services.Implementation
             if (!request.PageIndex.HasValue || request.PageIndex <= 0) request.PageIndex = 1;
             if (!request.PageSize.HasValue || request.PageSize <= 0 || request.PageSize > 10) request.PageSize = 10;
 
+            var cacheKey = BuildStandingCacheKey(request);
+            if (_cache.TryGetValue(cacheKey, out ApiResponse<PagenatedResult<StandingItemResponse>>? cached) && cached is not null)
+                return cached;
+
             var repo = _unitOfWork.GetGenericRepo<Profile>();
 
             var countSpec = new StandingFilterSpecification(request);
@@ -126,11 +134,21 @@ namespace SkillAI.Services.Implementation
                 TrackTitle = p.Career?.Track?.Title
             }).ToList();
 
-            return PagenatedResult<StandingItemResponse>.Success(
+            var result = PagenatedResult<StandingItemResponse>.Success(
                 request.PageIndex.Value,
                 request.PageSize.Value,
                 totalCount,
                 items);
+
+            _cache.Set(cacheKey, result, new MemoryCacheEntryOptions
+            {
+                AbsoluteExpirationRelativeToNow = StandingCacheTtl
+            });
+
+            return result;
         }
+
+        private static string BuildStandingCacheKey(StandingFilterRequest request)
+            => $"STANDING:{request.TrackId}:{request.CareerId}:{request.Level}:{request.SortBy}:{request.PageIndex}:{request.PageSize}";
     }
 }
