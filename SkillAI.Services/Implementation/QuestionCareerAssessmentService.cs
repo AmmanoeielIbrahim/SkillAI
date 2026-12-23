@@ -50,7 +50,7 @@ namespace SkillAI.Services.Implementation
         public async Task<ApiResponse<QuestionCareerAssessmentResponse>> Get(Guid questionId)
         {
             var specification = new QuestionByIdSpecification(questionId, true);
-            var question = await _unitOfWork.GetGenericRepo<Question>().GetByIdAsync(specification) ??
+            var question = await _unitOfWork.GetGenericRepo<Question>().GetByIdAsync(specification, false) ??
                 throw new NotFoundException("Not found question.");
 
             var result = MapToResponse(question);

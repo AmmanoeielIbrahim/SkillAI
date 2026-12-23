@@ -27,16 +27,19 @@ namespace SkillAI.Persistence.Implementation
                 await SpecificationCreateQueries.CreateQuery(specification, set).AsNoTracking().ToListAsync();
         }
 
-        public async Task<TEntity?> GetByIdAsync(ISpecification<TEntity> specification)
+        public async Task<TEntity?> GetByIdAsync(ISpecification<TEntity> specification, bool withTracking = true)
         {
             var set = _dbContext.Set<TEntity>();
-            return await SpecificationCreateQueries.CreateQuery(specification, set).FirstOrDefaultAsync();
+            var query = SpecificationCreateQueries.CreateQuery(specification, set);
+            return withTracking
+                ? await query.FirstOrDefaultAsync()
+                : await query.AsNoTracking().FirstOrDefaultAsync();
         }
 
         public async Task<int> GetCountAsync(ISpecification<TEntity> specification)
         {
             var set = _dbContext.Set<TEntity>();
-            return await SpecificationCreateQueries.CreateQuery(specification, set).CountAsync();
+            return await SpecificationCreateQueries.CreateCountQuery(specification, set).CountAsync();
         }
 
         #endregion Specifcations

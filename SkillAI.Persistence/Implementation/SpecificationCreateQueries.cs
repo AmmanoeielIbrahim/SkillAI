@@ -14,6 +14,9 @@ namespace SkillAI.Persistence.Implementation
             {
                 foreach (var include in specification.IncludexExpressions)
                     input = input.Include(include);
+
+                if (specification.IncludexExpressions.Count > 1)
+                    input = input.AsSplitQuery();
             }
 
             if (specification.OrderedByExpression is not null)
@@ -39,6 +42,15 @@ namespace SkillAI.Persistence.Implementation
 
             if (specification.IsPagenation)
                 input = input.Skip(specification.Skip).Take(specification.Take);
+
+            return input;
+        }
+
+        public static IQueryable<TEntity> CreateCountQuery<TEntity>
+            (ISpecification<TEntity> specification, IQueryable<TEntity> input) where TEntity : class
+        {
+            if (specification.WhereExpression is not null)
+                input = input.Where(specification.WhereExpression);
 
             return input;
         }

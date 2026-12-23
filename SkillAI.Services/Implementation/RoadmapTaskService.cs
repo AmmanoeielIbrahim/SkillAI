@@ -88,7 +88,7 @@ namespace SkillAI.Services.Implementation
         public async Task<ApiResponse<RoadmapTaskResponse>> Get(Guid userId, Guid taskId)
         {
             var taskSpec = new RoadmapTaskByIdAndUserIdSpecification(taskId, userId);
-            var task = await _unitOfWork.GetGenericRepo<RoadmapTask>().GetByIdAsync(taskSpec)
+            var task = await _unitOfWork.GetGenericRepo<RoadmapTask>().GetByIdAsync(taskSpec, false)
                 ?? throw new NotFoundException("Not found roadmap task.");
 
             var projectsSpec = new ProjectsByTaskIdsSpecification([task.Id]);

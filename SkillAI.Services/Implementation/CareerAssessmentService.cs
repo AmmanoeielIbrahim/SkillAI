@@ -67,7 +67,7 @@ namespace SkillAI.Services.Implementation
         public async Task<ApiResponse<CareerAssessmentTestResponse>> Get(Guid userId, Guid assessmentId)
         {
             var assessmentSpec = new CareerAssessmentByIdAndUserIdSpecification(assessmentId, userId);
-            var assessment = await _unitOfWork.GetGenericRepo<Assessment>().GetByIdAsync(assessmentSpec)
+            var assessment = await _unitOfWork.GetGenericRepo<Assessment>().GetByIdAsync(assessmentSpec, false)
                 ?? throw new NotFoundException("Not found assessment.");
 
             var answersSpec = new AssessmentAnswersWithQuestionSpecification(assessment.Id);

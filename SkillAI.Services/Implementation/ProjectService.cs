@@ -10,7 +10,7 @@ namespace SkillAI.Services.Implementation
         public async Task<ApiResponse<ProjectResponse>> Get(Guid userId, Guid projectId)
         {
             var spec = new ProjectByIdAndUserIdSpecification(projectId, userId);
-            var project = await _unitOfWork.GetGenericRepo<Project>().GetByIdAsync(spec)
+            var project = await _unitOfWork.GetGenericRepo<Project>().GetByIdAsync(spec, false)
                 ?? throw new NotFoundException("Not found project.");
 
             return ApiResponse<ProjectResponse>.Success(MapToResponse(project));

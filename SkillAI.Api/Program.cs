@@ -29,6 +29,11 @@ namespace SkillAI.Api
             builder.Services.AddControllers();
             builder.Services.AddOpenApi();
             builder.Services.AddMemoryCache();
+            builder.Services.AddResponseCompression(options =>
+            {
+                options.EnableForHttps = true;
+            });
+            builder.Services.AddHostedService<RefreshTokenCleanupService>();
             builder.Services.AddDbContext<ApplicationDbContext>(e =>
                 e.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
             builder.Services.AddIdentity<User, IdentityRole<Guid>>(options =>
@@ -118,6 +123,7 @@ namespace SkillAI.Api
             }
 
             app.UseHttpsRedirection();
+            app.UseResponseCompression();
             app.UseStaticFiles();
             app.UseMiddleware<GlobalExceptionMiddleware>();
             app.UseAuthentication();

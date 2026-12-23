@@ -58,7 +58,7 @@ namespace SkillAI.Services.Implementation
         public async Task<ApiResponse<QuestionFavoriteTrackResponse>> Get(Guid questionId)
         {
             var specification = new CareerQuestionByIdSpecification(questionId);
-            var question = await _unitOfWork.GetGenericRepo<CareerQuestion>().GetByIdAsync(specification) ??
+            var question = await _unitOfWork.GetGenericRepo<CareerQuestion>().GetByIdAsync(specification, false) ??
                 throw new NotFoundException("Not found question.");
 
             var optionIds = question.Options.Select(o => o.Id).ToList();

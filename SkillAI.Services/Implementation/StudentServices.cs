@@ -9,7 +9,7 @@ namespace SkillAI.Services.Implementation
         public async Task<ApiResponse<StudentResponse>> GetProfile(Guid userId)
         {
             var specification = new ProfileIncludeingCareerAndTrackSpecification(userId);
-            var profile = await _unitOfWork.GetGenericRepo<Profile>().GetByIdAsync(specification) ??
+            var profile = await _unitOfWork.GetGenericRepo<Profile>().GetByIdAsync(specification, false) ??
                throw new NotFoundException("Not Found this profile.");
 
             var dto = _mappers.ToDto(profile);
@@ -63,6 +63,7 @@ namespace SkillAI.Services.Implementation
             _unitOfWork.GetGenericRepo<Profile>().Update(profile);
             await _unitOfWork.SaveChangesAsync();
         }
+
         public async Task<ApiResponse<bool>> AssignCareerAsync(Guid userId, Guid careerId)
         {
             var profile = await _unitOfWork.GetGenericRepo<Profile>()

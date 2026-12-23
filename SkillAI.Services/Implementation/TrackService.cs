@@ -87,7 +87,7 @@ namespace SkillAI.Services.Implementation
         public async Task<ApiResponse<TrackResponse>> GetTrackByIdAsync(Guid id)
         {
             var spec = new TrackSpecification(id);
-            var track = await _unitOfWork.GetGenericRepo<Track>().GetByIdAsync(spec)
+            var track = await _unitOfWork.GetGenericRepo<Track>().GetByIdAsync(spec, false)
                 ?? throw new NotFoundException("Track not found.");
             var dto = new TrackResponse
             {

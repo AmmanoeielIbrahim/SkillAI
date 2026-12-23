@@ -44,7 +44,7 @@ namespace SkillAI.Services.Implementation
         public async Task<ApiResponse<SkillResponse>> GetSkillByIdAsync(Guid id)
         {
             var skill = await _unitOfWork.GetGenericRepo<Skill>()
-                .GetByIdAsync(new SkillSpecification(id));
+                .GetByIdAsync(new SkillSpecification(id), false);
 
             if (skill is null)
                 throw new NotFoundException($"Skill was not found.");
