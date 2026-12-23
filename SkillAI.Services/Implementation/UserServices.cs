@@ -207,6 +207,19 @@ namespace SkillAI.Services.Implementation
             return ApiResponse<bool>.Success(true, "Sent OTP.");
         }
 
+        public async Task<ApiResponse<bool>> ResendOtp(ResendOtpRequest request)
+        {
+            var user = await _userManager.FindByEmailAsync(request.Email) ??
+                throw new NotFoundException("Not Found Account with this email.");
+
+            if (user.EmailConfirmed)
+                throw new BadRequestException("Account is already verified.");
+
+            await _otpService.SendOtp(user.Id, user.Email!);
+
+            return ApiResponse<bool>.Success(true, "Sent your otp.");
+        }
+
         public async Task<ApiResponse<bool>> ResetPassword(ResetPasswordRequest request)
         {
             var user = await _userManager.FindByEmailAsync(request.Email) ??

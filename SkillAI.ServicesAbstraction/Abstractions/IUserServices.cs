@@ -17,6 +17,8 @@ namespace SkillAI.ServicesAbstraction.Abstractions
 
         Task<ApiResponse<bool>> VerfiedAccount(VerfiedAccountRequest request);
 
+        Task<ApiResponse<bool>> ResendOtp(ResendOtpRequest request);
+
         Task<ApiResponse<LoginResponse>> LoginWithRefreshToken(RefreshTokenRequest request);
 
         Task<ApiResponse<string>> UploadProfileImage(Guid userId, IFormFile file);

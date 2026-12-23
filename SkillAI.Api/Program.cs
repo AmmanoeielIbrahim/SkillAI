@@ -82,7 +82,7 @@ namespace SkillAI.Api
                         _ => new FixedWindowRateLimiterOptions
                         {
                             PermitLimit = 10,
-                            Window = TimeSpan.FromHours(1),
+                            Window = TimeSpan.FromMinutes(20),
                             QueueLimit = 0,
                             AutoReplenishment = true
                         });

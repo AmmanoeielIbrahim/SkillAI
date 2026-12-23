@@ -8,7 +8,7 @@ namespace SkillAI.Presentation.Controllers
     public class UserController(IUserServices _userServices, IValidator<LoginRequest> _validatorLogin,
        IValidator<RegisterRequest> _validatorRegister, IValidator<RefreshTokenRequest> _validatorRefresh
         , IValidator<VerfiedAccountRequest> _validatorVerfied, IValidator<ResetPasswordRequest> _validatorReset
-        , IValidator<ForgetPasswordRequest> _validatorForget) : ApiController
+        , IValidator<ForgetPasswordRequest> _validatorForget, IValidator<ResendOtpRequest> _validatorResendOtp) : ApiController
     {
         [HttpPost("Login")]
         public async Task<ActionResult<ApiResponse<LoginResponse>>> Login(LoginRequest request)
@@ -74,6 +74,14 @@ namespace SkillAI.Presentation.Controllers
         {
             CheckValidator(_validatorVerfied, request);
             var result = await _userServices.VerfiedAccount(request);
+            return Ok(result);
+        }
+
+        [HttpPost("ResendOtp")]
+        public async Task<ActionResult<ApiResponse<bool>>> ResendOtp(ResendOtpRequest request)
+        {
+            CheckValidator(_validatorResendOtp, request);
+            var result = await _userServices.ResendOtp(request);
             return Ok(result);
         }
 
